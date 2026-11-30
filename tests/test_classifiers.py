@@ -1,7 +1,10 @@
 from unittest.mock import MagicMock
-from sklearn.model_selection import KFold
+from sklearn.model_selection import KFold, GridSearchCV
 from sklearn import datasets
 from sklearn.naive_bayes import GaussianNB
+from sklearn.pipeline import make_pipeline
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.base import clone
 import pytest
 from ml_comparison.classifiers import (
     get_best,
@@ -21,7 +24,8 @@ from ml_comparison.classifiers import (
     ClassificationResult,
     accuracy_to_percent,
     extract_selections,
-    is_prohibited
+    is_prohibited,
+    KNN_VALUES
 )
 from ml_comparison.data import datasets_dict
 
@@ -120,14 +124,19 @@ def test_classify_random_subsampling_knn(current_dataset, normalization_method):
 
 
 def test_classify_split():
-    clf = classifier_map["naive bayes"]
+    scaler = clone(normalization_methods["minmax"])
+    pipe = make_pipeline(scaler, KNeighborsClassifier())
+    model = GridSearchCV(pipe, {"kneighborsclassifier__n_neighbors": KNN_VALUES}, cv=5)
     current_dataset = "blobs"
     X, y = datasets_dict[current_dataset]
     splitter = KFold(n_splits=3, shuffle=True)
-    result = classify_split(clf, splitter, X, y)
-    assert isinstance(result, list)
-    for score in result:
+    scores, best_ks = classify_split(model, splitter, X, y)
+    assert scores
+    assert best_ks
+    for score in scores:
         assert 0 < score <= 1.0
+    for k in best_ks:
+        assert k in KNN_VALUES
 
 
 def test_classify_kfold():

@@ -3,6 +3,7 @@ import inspect
 import warnings
 from dataclasses import dataclass
 from typing import Optional
+from collections import Counter
 import numpy as np
 from sklearn.naive_bayes import GaussianNB
 from sklearn.tree import DecisionTreeClassifier
@@ -11,7 +12,7 @@ from sklearn.svm import SVC
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.neighbors import KNeighborsClassifier, NearestNeighbors
 from sklearn.neural_network import MLPClassifier
-from sklearn.model_selection import train_test_split, KFold, LeaveOneOut
+from sklearn.model_selection import train_test_split, KFold, LeaveOneOut, GridSearchCV
 from sklearn.pipeline import make_pipeline
 from sklearn.base import clone
 from ml_comparison.config import ML_COMPARISON_DEBUG
@@ -26,6 +27,10 @@ KNN_VALUES = [3, 5, 7]
 KFOLD_VALUE = 10
 
 TEST_SIZE = 0.3
+
+N_JOBS = 1
+
+CV_FOLDS = 5
 
 classifier_map = {
     "naive bayes": GaussianNB(),
@@ -94,24 +99,22 @@ def classify_holdout(
 
 
 def classify_holdout_knn(classifier_name, X, y, current_dataset, normalization_method):
-    k_scores = {}
-    for k in KNN_VALUES:
-        scaler = clone(normalization_methods[normalization_method])
-        model = make_pipeline(scaler, KNeighborsClassifier(k))
-        X_train, X_test, y_train, y_test = train_test_split(
-            X, y, test_size=TEST_SIZE, random_state=RANDOM_SEED
-        )
-        model.fit(X_train, y_train)
-        score = model.score(X_test, y_test)
-        k_scores[k] = score
-    best_kval, best_score = get_best(k_scores)
+    scaler = clone(normalization_methods[normalization_method])
+    pipe = make_pipeline(scaler, KNeighborsClassifier())
+    model = GridSearchCV(pipe, {"kneighborsclassifier__n_neighbors": KNN_VALUES}, cv=CV_FOLDS, n_jobs=N_JOBS)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=TEST_SIZE, random_state=RANDOM_SEED
+    )
+    model.fit(X_train, y_train)
+    score = model.score(X_test, y_test)
+    optimal_k = model.best_params_["kneighborsclassifier__n_neighbors"]
     return ClassificationResult(
         classifier_name=classifier_name,
         evaluation_method="holdout",
         normalization_method=normalization_method,
         dataset=current_dataset,
-        knn_value=best_kval,
-        score=accuracy_to_percent(best_score),
+        knn_value=optimal_k,
+        score=accuracy_to_percent(score),
     )
 
 
@@ -136,38 +139,42 @@ def classify_random_subsampling(
 def classify_random_subsampling_knn(
     classifier_name, X, y, current_dataset, normalization_method
 ):
-    k_scores = {}
-    for k in KNN_VALUES:
-        scores = []
-        for i in range(SUBSAMPLING_ITERATIONS):
-            X_train, X_test, y_train, y_test = train_test_split(
-                X, y, test_size=TEST_SIZE, random_state=i
-            )
-            scaler = clone(normalization_methods[normalization_method])
-            model = make_pipeline(scaler, KNeighborsClassifier(k))
-            model.fit(X_train, y_train)
-            scores.append(model.score(X_test, y_test))
-        avg_score = float(np.mean(scores))
-        k_scores[k] = avg_score
-    best_kval, best_score = get_best(k_scores)
+    best_ks = []
+    scores = []
+    for i in range(SUBSAMPLING_ITERATIONS):
+        X_train, X_test, y_train, y_test = train_test_split(
+            X, y, test_size=TEST_SIZE, random_state=i
+        )
+        scaler = clone(normalization_methods[normalization_method])
+        pipe = make_pipeline(scaler, KNeighborsClassifier())
+        model = GridSearchCV(pipe, {"kneighborsclassifier__n_neighbors": KNN_VALUES}, cv=CV_FOLDS, n_jobs=N_JOBS)
+        model.fit(X_train, y_train)
+        scores.append(model.score(X_test, y_test))
+        best_ks.append(model.best_params_["kneighborsclassifier__n_neighbors"])
+    avg_score = float(np.mean(scores))
+    optimal_k = Counter(best_ks).most_common(1)[0][0]
     return ClassificationResult(
         classifier_name=classifier_name,
         evaluation_method="random subsampling",
         normalization_method=normalization_method,
         dataset=current_dataset,
-        knn_value=best_kval,
-        score=accuracy_to_percent(best_score),
+        knn_value=optimal_k,
+        score=accuracy_to_percent(avg_score),
     )
 
 
 def classify_split(classifier, splitter, X, y):
+    best_ks = []
     scores = []
     for train_index, test_index in splitter.split(X):
         X_train, X_test = X[train_index], X[test_index]
         y_train, y_test = y[train_index], y[test_index]
         classifier.fit(X_train, y_train)
         scores.append(classifier.score(X_test, y_test))
-    return scores
+        if hasattr(classifier, "best_params_"):
+            best_k = classifier.best_params_["kneighborsclassifier__n_neighbors"]
+            best_ks.append(best_k)
+    return scores, best_ks
 
 
 def classify_kfold(
@@ -175,7 +182,7 @@ def classify_kfold(
 ):
     evaluation_method = "kfold"
     splitter = KFold(n_splits=KFOLD_VALUE, shuffle=True)
-    scores = classify_split(model, splitter, X, y)
+    scores, _ = classify_split(model, splitter, X, y)
     average_score = float(np.mean(scores))
     return ClassificationResult(
         classifier_name=classifier_name,
@@ -189,22 +196,21 @@ def classify_kfold(
 
 def classify_kfold_knn(classifier_name, X, y, current_dataset, normalization_method):
     evaluation_method = "kfold"
-    knn_kfold_combos = {}
-    for knn_val in KNN_VALUES:
-        scaler = clone(normalization_methods[normalization_method])
-        model = make_pipeline(scaler, KNeighborsClassifier(knn_val))
-        splitter = KFold(n_splits=KFOLD_VALUE, shuffle=True)
-        scores = classify_split(model, splitter, X, y)
-        knn_kfold_combos[(knn_val, KFOLD_VALUE)] = float(np.mean(scores))
-    best_combo, best_score = get_best(knn_kfold_combos)
+    scaler = clone(normalization_methods[normalization_method])
+    pipe = make_pipeline(scaler, KNeighborsClassifier())
+    model = GridSearchCV(pipe, {"kneighborsclassifier__n_neighbors": KNN_VALUES}, cv=CV_FOLDS, n_jobs=N_JOBS)
+    splitter = KFold(n_splits=KFOLD_VALUE, shuffle=True)
+    scores, best_ks = classify_split(model, splitter, X, y)
+    avg_score = float(np.mean(scores))
+    optimal_k = Counter(best_ks).most_common(1)[0][0]
     return ClassificationResult(
         classifier_name=classifier_name,
         evaluation_method=evaluation_method,
         normalization_method=normalization_method,
         dataset=current_dataset,
-        knn_value=best_combo[0],
+        knn_value=optimal_k,
         kfold_value=KFOLD_VALUE,
-        score=accuracy_to_percent(best_score),
+        score=accuracy_to_percent(avg_score),
     )
 
 
@@ -213,7 +219,7 @@ def classify_loo(
 ):
     evaluation_method = "leave-one-out"
     loo = LeaveOneOut()
-    scores = classify_split(model, loo, X, y)
+    scores, _ = classify_split(model, loo, X, y)
     avg_score = float(np.mean(scores))
     return ClassificationResult(
         classifier_name=classifier_name,
@@ -226,7 +232,6 @@ def classify_loo(
 
 def classify_loo_knn(classifier_name, X, y, current_dataset, normalization_method):
     evaluation_method = "leave-one-out"
-    KNN_VALUES = [3, 5, 7]
     y = np.asarray(y)
     n_classes = y.max() + 1
     scaler = clone(normalization_methods[normalization_method])
@@ -234,7 +239,7 @@ def classify_loo_knn(classifier_name, X, y, current_dataset, normalization_metho
     # Scale on all data at once due to the vectorization
     X = scaler.fit_transform(X)
 
-    nn = NearestNeighbors(n_neighbors=max(KNN_VALUES), n_jobs=-1).fit(X)
+    nn = NearestNeighbors(n_neighbors=max(KNN_VALUES), n_jobs=N_JOBS).fit(X)
     _, idx = nn.kneighbors()
     neighbor_labels = y[idx]
 
