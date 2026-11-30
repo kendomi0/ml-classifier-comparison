@@ -7,7 +7,6 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.base import clone
 import pytest
 from ml_comparison.classifiers import (
-    get_best,
     classify_holdout,
     classify_holdout_knn,
     run_classifier,
@@ -37,13 +36,6 @@ def test_is_prohibited(classifier):
     normalization_method = "unnormalized"
     evaluation_method = "leave-one-out"
     assert is_prohibited(dataset=dataset, normalization_method=normalization_method, evaluation_method=evaluation_method, classifier=classifier) is True
-
-
-def test_get_best():
-    test_dict = {"Anna": 91, "Jenna": 76, "Lucy": 100, "Joe": 67}
-    best_name, best_score = get_best(test_dict)
-    assert best_name == "Lucy"
-    assert best_score == 100
 
 
 @pytest.mark.parametrize(

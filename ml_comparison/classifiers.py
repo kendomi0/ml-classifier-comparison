@@ -10,7 +10,7 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.preprocessing import MinMaxScaler, StandardScaler, FunctionTransformer
 from sklearn.svm import SVC
 from sklearn.exceptions import ConvergenceWarning
-from sklearn.neighbors import KNeighborsClassifier, NearestNeighbors
+from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
 from sklearn.model_selection import train_test_split, KFold, LeaveOneOut, GridSearchCV
 from sklearn.pipeline import make_pipeline
@@ -23,6 +23,8 @@ RANDOM_SEED = 42
 SUBSAMPLING_ITERATIONS = 10
 
 KNN_VALUES = [3, 5, 7]
+
+LOO_KNN_K = 3
 
 KFOLD_VALUE = 10
 
@@ -70,9 +72,6 @@ class ClassificationResult:
     kfold_value: Optional[int] = None
     cost_tier: Optional[int] = None
     runtime: Optional[float] = None
-
-def get_best(score_dict):
-    return max(score_dict, key=score_dict.get), max(score_dict.values())
 
 
 def accuracy_to_percent(score):
@@ -232,31 +231,18 @@ def classify_loo(
 
 def classify_loo_knn(classifier_name, X, y, current_dataset, normalization_method):
     evaluation_method = "leave-one-out"
-    y = np.asarray(y)
-    n_classes = y.max() + 1
+    loo = LeaveOneOut()
     scaler = clone(normalization_methods[normalization_method])
-
-    # Scale on all data at once due to the vectorization
-    X = scaler.fit_transform(X)
-
-    nn = NearestNeighbors(n_neighbors=max(KNN_VALUES), n_jobs=N_JOBS).fit(X)
-    _, idx = nn.kneighbors()
-    neighbor_labels = y[idx]
-
-    k_scores = {}
-    for k in KNN_VALUES:
-        votes = (neighbor_labels[:, :k, None] == np.arange(n_classes)).sum(axis=1)
-        preds = votes.argmax(axis=1)
-        k_scores[k] = float((preds == y).mean())
-
-    best_kval, best_score = get_best(k_scores)
+    model = make_pipeline(scaler, KNeighborsClassifier(n_neighbors=LOO_KNN_K))
+    scores, _ = classify_split(model, loo, X, y)
+    avg_score = float(np.mean(scores))
     return ClassificationResult(
         classifier_name=classifier_name,
         evaluation_method=evaluation_method,
         normalization_method=normalization_method,
         dataset=current_dataset,
-        knn_value=best_kval,
-        score=accuracy_to_percent(best_score),
+        knn_value=LOO_KNN_K,
+        score=accuracy_to_percent(avg_score),
     )
 
 
