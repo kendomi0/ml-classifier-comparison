@@ -24,9 +24,10 @@ from ml_comparison.classifiers import (
     accuracy_to_percent,
     extract_selections,
     is_prohibited,
-    KNN_VALUES
+    KNN_VALUES,
 )
 from ml_comparison.data import datasets_dict
+
 
 @pytest.mark.parametrize(
     "classifier", [("artificial neural networks"), ("support vector machine")]
@@ -35,7 +36,15 @@ def test_is_prohibited(classifier):
     dataset = "blobs"
     normalization_method = "unnormalized"
     evaluation_method = "leave-one-out"
-    assert is_prohibited(dataset=dataset, normalization_method=normalization_method, evaluation_method=evaluation_method, classifier=classifier) is True
+    assert (
+        is_prohibited(
+            dataset=dataset,
+            normalization_method=normalization_method,
+            evaluation_method=evaluation_method,
+            classifier=classifier,
+        )
+        is True
+    )
 
 
 @pytest.mark.parametrize(
@@ -205,11 +214,9 @@ def test_classify(
     else:
         mock_dict[evaluation_method][1].assert_called_once()
 
+
 @pytest.mark.parametrize(
-        "classifier",
-        [("artificial neural networks"),
-         ("support vector machine")
-        ]
+    "classifier", [("artificial neural networks"), ("support vector machine")]
 )
 def test_run_classifier_one_disabled_combination(mocker, classifier):
     current_dataset = "blobs"
@@ -227,11 +234,11 @@ def test_run_classifier_one_disabled_combination(mocker, classifier):
 
 
 @pytest.mark.parametrize(
-        "selections, method_type",
-        [
-            (["all"], normalization_methods),
-            (["all"], classifier_map),
-        ]
+    "selections, method_type",
+    [
+        (["all"], normalization_methods),
+        (["all"], classifier_map),
+    ],
 )
 def test_extract_selections_all(selections, method_type):
     extracted_selections = extract_selections(selections, method_type)
@@ -239,11 +246,11 @@ def test_extract_selections_all(selections, method_type):
 
 
 @pytest.mark.parametrize(
-        "selections, method_type",
-        [
-            (["unnormalized", "minmax"], normalization_methods),
-            (["naive bayes", "support vector machine"], classifier_map),
-        ]
+    "selections, method_type",
+    [
+        (["unnormalized", "minmax"], normalization_methods),
+        (["naive bayes", "support vector machine"], classifier_map),
+    ],
 )
 def test_extract_selections_default(selections, method_type):
     extracted_selections = extract_selections(selections, method_type)
@@ -273,18 +280,19 @@ def test_run_classifier_all_classifiers_all_normalization(evaluation_method, moc
 
     assert all(
         any(
-            call.kwargs["classifier_name"] == clf_name and call.kwargs["normalization_method"] == normalization_method
+            call.kwargs["classifier_name"] == clf_name
+            and call.kwargs["normalization_method"] == normalization_method
             for call in mock_classify.call_args_list
         )
         for clf_name in clfs
         for normalization_method in norm_methods
         if not is_prohibited(
-                classifier=clf_name,
-                normalization_method=normalization_method,
-                evaluation_method=evaluation_method,
-                dataset=current_dataset
-                )
+            classifier=clf_name,
+            normalization_method=normalization_method,
+            evaluation_method=evaluation_method,
+            dataset=current_dataset,
         )
+    )
 
 
 @pytest.mark.parametrize(
@@ -342,7 +350,10 @@ def test_run_classifier_one_classifier_all_normalization(
     norm_methods = list(normalization_methods)
 
     assert all(
-        any(call.kwargs["normalization_method"] == normalization_method for call in mock_run.call_args_list)
+        any(
+            call.kwargs["normalization_method"] == normalization_method
+            for call in mock_run.call_args_list
+        )
         for normalization_method in norm_methods
     )
 
@@ -376,7 +387,15 @@ def test_run_classifier_all_classifiers_one_normalization(
     clfs = list(classifier_map)
 
     assert all(
-        any(call.kwargs["classifier_name"] == clf_name for call in mock_run.call_args_list)
+        any(
+            call.kwargs["classifier_name"] == clf_name
+            for call in mock_run.call_args_list
+        )
         for clf_name in clfs
-        if not is_prohibited(classifier=clf_name, evaluation_method=evaluation_method, normalization_method=normalization_method, dataset=current_dataset)
+        if not is_prohibited(
+            classifier=clf_name,
+            evaluation_method=evaluation_method,
+            normalization_method=normalization_method,
+            dataset=current_dataset,
+        )
     )

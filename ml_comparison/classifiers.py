@@ -55,11 +55,14 @@ normalization_methods = {
 }
 
 prohibited_combinations = [
-    lambda evaluation_method, classifier, **_: evaluation_method == "leave-one-out" and classifier in ["artificial neural networks", "support vector machine"]
+    lambda evaluation_method, classifier, **_: evaluation_method == "leave-one-out"
+    and classifier in ["artificial neural networks", "support vector machine"]
 ]
+
 
 def is_prohibited(**kwargs: str):
     return any(combination(**kwargs) for combination in prohibited_combinations)
+
 
 @dataclass
 class ClassificationResult:
@@ -100,7 +103,12 @@ def classify_holdout(
 def classify_holdout_knn(classifier_name, X, y, current_dataset, normalization_method):
     scaler = clone(normalization_methods[normalization_method])
     pipe = make_pipeline(scaler, KNeighborsClassifier())
-    model = GridSearchCV(pipe, {"kneighborsclassifier__n_neighbors": KNN_VALUES}, cv=CV_FOLDS, n_jobs=N_JOBS)
+    model = GridSearchCV(
+        pipe,
+        {"kneighborsclassifier__n_neighbors": KNN_VALUES},
+        cv=CV_FOLDS,
+        n_jobs=N_JOBS,
+    )
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=TEST_SIZE, random_state=RANDOM_SEED
     )
@@ -146,7 +154,12 @@ def classify_random_subsampling_knn(
         )
         scaler = clone(normalization_methods[normalization_method])
         pipe = make_pipeline(scaler, KNeighborsClassifier())
-        model = GridSearchCV(pipe, {"kneighborsclassifier__n_neighbors": KNN_VALUES}, cv=CV_FOLDS, n_jobs=N_JOBS)
+        model = GridSearchCV(
+            pipe,
+            {"kneighborsclassifier__n_neighbors": KNN_VALUES},
+            cv=CV_FOLDS,
+            n_jobs=N_JOBS,
+        )
         model.fit(X_train, y_train)
         scores.append(model.score(X_test, y_test))
         best_ks.append(model.best_params_["kneighborsclassifier__n_neighbors"])
@@ -176,9 +189,7 @@ def classify_split(classifier, splitter, X, y):
     return scores, best_ks
 
 
-def classify_kfold(
-    model, classifier_name, X, y, current_dataset, normalization_method
-):
+def classify_kfold(model, classifier_name, X, y, current_dataset, normalization_method):
     evaluation_method = "kfold"
     splitter = KFold(n_splits=KFOLD_VALUE, shuffle=True)
     scores, _ = classify_split(model, splitter, X, y)
@@ -197,7 +208,12 @@ def classify_kfold_knn(classifier_name, X, y, current_dataset, normalization_met
     evaluation_method = "kfold"
     scaler = clone(normalization_methods[normalization_method])
     pipe = make_pipeline(scaler, KNeighborsClassifier())
-    model = GridSearchCV(pipe, {"kneighborsclassifier__n_neighbors": KNN_VALUES}, cv=CV_FOLDS, n_jobs=N_JOBS)
+    model = GridSearchCV(
+        pipe,
+        {"kneighborsclassifier__n_neighbors": KNN_VALUES},
+        cv=CV_FOLDS,
+        n_jobs=N_JOBS,
+    )
     splitter = KFold(n_splits=KFOLD_VALUE, shuffle=True)
     scores, best_ks = classify_split(model, splitter, X, y)
     avg_score = float(np.mean(scores))
@@ -213,9 +229,7 @@ def classify_kfold_knn(classifier_name, X, y, current_dataset, normalization_met
     )
 
 
-def classify_loo(
-    model, classifier_name, X, y, current_dataset, normalization_method
-):
+def classify_loo(model, classifier_name, X, y, current_dataset, normalization_method):
     evaluation_method = "leave-one-out"
     loo = LeaveOneOut()
     scores, _ = classify_split(model, loo, X, y)
@@ -300,17 +314,15 @@ def run_classifier(
     normalizations = extract_selections(
         selected_normalization_methods, normalization_methods
     )
-    is_one_combination = (
-        len(classifiers) == 1 and len(normalizations) == 1
-    )
+    is_one_combination = len(classifiers) == 1 and len(normalizations) == 1
     for classifier in classifiers:
         for normalization in normalizations:
             if is_prohibited(
                 dataset=dataset,
                 normalization_method=normalization,
                 classifier=classifier,
-                evaluation_method=evaluation_method
-                ):
+                evaluation_method=evaluation_method,
+            ):
                 if is_one_combination:
                     raise ValueError("The combination is prohibited")
                 continue
@@ -318,10 +330,10 @@ def run_classifier(
                 time.process_time(),
                 time.perf_counter(),
             )
-            current_combination = f"{dataset}, {evaluation_method}, {classifier}, {normalization}"
-            with warnings.catch_warnings(
-                action="ignore", category=ConvergenceWarning
-            ):
+            current_combination = (
+                f"{dataset}, {evaluation_method}, {classifier}, {normalization}"
+            )
+            with warnings.catch_warnings(action="ignore", category=ConvergenceWarning):
                 result = classify(
                     classifier_function=classifier_map[classifier],
                     classifier_name=classifier,
