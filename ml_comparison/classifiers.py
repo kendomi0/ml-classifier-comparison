@@ -130,7 +130,9 @@ def classify_random_subsampling(
 ):
     scores = []
     for i in range(SUBSAMPLING_ITERATIONS):
-        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=TEST_SIZE, random_state=i)
+        X_train, X_test, y_train, y_test = train_test_split(
+            X, y, test_size=TEST_SIZE, random_state=i
+        )
         model.fit(X_train, y_train)
         scores.append(model.score(X_test, y_test))
     average = float(np.mean(scores))
