@@ -36,7 +36,7 @@ CV_FOLDS = 5
 
 classifier_map = {
     "naive bayes": GaussianNB(),
-    "decision tree": DecisionTreeClassifier(criterion="gini"),
+    "decision tree": DecisionTreeClassifier(criterion="gini", random_state=RANDOM_SEED),
     "support vector machine": SVC(decision_function_shape="ovo"),
     "artificial neural networks": MLPClassifier(
         hidden_layer_sizes=(25, 15),
@@ -130,7 +130,9 @@ def classify_random_subsampling(
 ):
     scores = []
     for i in range(SUBSAMPLING_ITERATIONS):
-        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=TEST_SIZE)
+        X_train, X_test, y_train, y_test = train_test_split(
+            X, y, test_size=TEST_SIZE, random_state=i
+        )
         model.fit(X_train, y_train)
         scores.append(model.score(X_test, y_test))
     average = float(np.mean(scores))
@@ -191,7 +193,7 @@ def classify_split(classifier, splitter, X, y):
 
 def classify_kfold(model, classifier_name, X, y, current_dataset, normalization_method):
     evaluation_method = "kfold"
-    splitter = KFold(n_splits=KFOLD_VALUE, shuffle=True)
+    splitter = KFold(n_splits=KFOLD_VALUE, shuffle=True, random_state=RANDOM_SEED)
     scores, _ = classify_split(model, splitter, X, y)
     average_score = float(np.mean(scores))
     return ClassificationResult(
@@ -214,7 +216,7 @@ def classify_kfold_knn(classifier_name, X, y, current_dataset, normalization_met
         cv=CV_FOLDS,
         n_jobs=N_JOBS,
     )
-    splitter = KFold(n_splits=KFOLD_VALUE, shuffle=True)
+    splitter = KFold(n_splits=KFOLD_VALUE, shuffle=True, random_state=RANDOM_SEED)
     scores, best_ks = classify_split(model, splitter, X, y)
     avg_score = float(np.mean(scores))
     optimal_k = Counter(best_ks).most_common(1)[0][0]
