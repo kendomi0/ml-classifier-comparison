@@ -1,10 +1,12 @@
 from unittest.mock import MagicMock
-from sklearn.model_selection import KFold
+from sklearn.model_selection import KFold, GridSearchCV
 from sklearn import datasets
 from sklearn.naive_bayes import GaussianNB
+from sklearn.pipeline import make_pipeline
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.base import clone
 import pytest
 from ml_comparison.classifiers import (
-    get_best,
     classify_holdout,
     classify_holdout_knn,
     run_classifier,
@@ -12,7 +14,6 @@ from ml_comparison.classifiers import (
     normalization_methods,
     classify_random_subsampling,
     classify_random_subsampling_knn,
-    evaluation_methods,
     classify,
     classify_split,
     classify_kfold,
@@ -22,17 +23,28 @@ from ml_comparison.classifiers import (
     ClassificationResult,
     accuracy_to_percent,
     extract_selections,
+    is_prohibited,
+    KNN_VALUES,
 )
 from ml_comparison.data import datasets_dict
 
-disabled_loo_choices = ["artificial neural networks", "support vector machine"]
 
-
-def test_get_best():
-    test_dict = {"Anna": 91, "Jenna": 76, "Lucy": 100, "Joe": 67}
-    best_name, best_score = get_best(test_dict)
-    assert best_name == "Lucy"
-    assert best_score == 100
+@pytest.mark.parametrize(
+    "classifier", [("artificial neural networks"), ("support vector machine")]
+)
+def test_is_prohibited(classifier):
+    dataset = "blobs"
+    normalization_method = "unnormalized"
+    evaluation_method = "leave-one-out"
+    assert (
+        is_prohibited(
+            dataset=dataset,
+            normalization_method=normalization_method,
+            evaluation_method=evaluation_method,
+            classifier=classifier,
+        )
+        is True
+    )
 
 
 @pytest.mark.parametrize(
@@ -113,14 +125,19 @@ def test_classify_random_subsampling_knn(current_dataset, normalization_method):
 
 
 def test_classify_split():
-    clf = classifier_map["naive bayes"]
+    scaler = clone(normalization_methods["minmax"])
+    pipe = make_pipeline(scaler, KNeighborsClassifier())
+    model = GridSearchCV(pipe, {"kneighborsclassifier__n_neighbors": KNN_VALUES}, cv=5)
     current_dataset = "blobs"
     X, y = datasets_dict[current_dataset]
     splitter = KFold(n_splits=3, shuffle=True)
-    result = classify_split(clf, splitter, X, y)
-    assert isinstance(result, list)
-    for score in result:
+    scores, best_ks = classify_split(model, splitter, X, y)
+    assert scores
+    assert best_ks
+    for score in scores:
         assert 0 < score <= 1.0
+    for k in best_ks:
+        assert k in KNN_VALUES
 
 
 def test_classify_kfold():
@@ -154,7 +171,7 @@ def test_classify_loo():
     assert isinstance(result, ClassificationResult)
 
 
-def test_classify_loo_knn(mocker):
+def test_classify_loo_knn():
     current_dataset = "blobs"
     X, y = datasets_dict[current_dataset]
     normalization_method = "unnormalized"
@@ -184,13 +201,13 @@ def test_classify(
     clf = classifier_map[clf_name]
     X, y = datasets_dict[current_dataset]
     classify(
-        clf,
-        clf_name,
-        X,
-        y,
-        current_dataset,
-        normalization_method,
-        evaluation_method,
+        classifier_function=clf,
+        classifier_name=clf_name,
+        X=X,
+        y=y,
+        current_dataset=current_dataset,
+        normalization_method=normalization_method,
+        evaluation_method=evaluation_method,
     )
     if clf_name != "k-nearest-neighbor":
         mock_dict[evaluation_method][0].assert_called_once()
@@ -198,26 +215,46 @@ def test_classify(
         mock_dict[evaluation_method][1].assert_called_once()
 
 
-def test_run_classifier_loo_ann(mocker):
+@pytest.mark.parametrize(
+    "classifier", [("artificial neural networks"), ("support vector machine")]
+)
+def test_run_classifier_one_disabled_combination(mocker, classifier):
     current_dataset = "blobs"
     X, y = datasets_dict[current_dataset]
     mocker.patch("ml_comparison.classifiers.classify")
-    run_classifier(
-        X,
-        y,
-        dataset=current_dataset,
-        evaluation_method="leave-one-out",
-        selected_normalization_methods=["all"],
-        selected_classifiers=["artificial neural networks"],
-    )
+    with pytest.raises(ValueError):
+        run_classifier(
+            X,
+            y,
+            dataset=current_dataset,
+            evaluation_method="leave-one-out",
+            selected_normalization_methods=["unnormalized"],
+            selected_classifiers=[classifier],
+        )
 
 
-def test_extract_selections():
-    selections = extract_selections(["unnormalized", "minmax"], normalization_methods)
-    assert selections == [
-        ("unnormalized", normalization_methods["unnormalized"]),
-        ("minmax", normalization_methods["minmax"]),
-    ]
+@pytest.mark.parametrize(
+    "selections, method_type",
+    [
+        (["all"], normalization_methods),
+        (["all"], classifier_map),
+    ],
+)
+def test_extract_selections_all(selections, method_type):
+    extracted_selections = extract_selections(selections, method_type)
+    assert extracted_selections == method_type.keys()
+
+
+@pytest.mark.parametrize(
+    "selections, method_type",
+    [
+        (["unnormalized", "minmax"], normalization_methods),
+        (["naive bayes", "support vector machine"], classifier_map),
+    ],
+)
+def test_extract_selections_default(selections, method_type):
+    extracted_selections = extract_selections(selections, method_type)
+    assert extracted_selections == selections
 
 
 @pytest.mark.parametrize(
@@ -226,7 +263,7 @@ def test_extract_selections():
 def test_run_classifier_all_classifiers_all_normalization(evaluation_method, mocker):
     current_dataset = "blobs"
     X, y = datasets_dict[current_dataset]
-    mock_run = mocker.patch("ml_comparison.classifiers.classify")
+    mock_classify = mocker.patch("ml_comparison.classifiers.classify")
     mock_get_cost_tier = mocker.patch("ml_comparison.classifiers.get_cost_tier")
     mock_get_cost_tier.return_value = 2
     run_classifier(
@@ -239,27 +276,23 @@ def test_run_classifier_all_classifiers_all_normalization(evaluation_method, moc
     )
 
     clfs = list(classifier_map)
-    clfs_no_ann = [clf for clf in clfs if clf not in disabled_loo_choices]
     norm_methods = list(normalization_methods)
 
-    if evaluation_method == "leave-one-out":
-        assert all(
-            any(
-                call.args[1] == clf_name and call.args[5] == normalization_method
-                for call in mock_run.call_args_list
-            )
-            for clf_name in clfs_no_ann
-            for normalization_method in norm_methods
+    assert all(
+        any(
+            call.kwargs["classifier_name"] == clf_name
+            and call.kwargs["normalization_method"] == normalization_method
+            for call in mock_classify.call_args_list
         )
-    else:
-        assert all(
-            any(
-                call.args[1] == clf_name and call.args[5] == normalization_method
-                for call in mock_run.call_args_list
-            )
-            for clf_name in clfs
-            for normalization_method in norm_methods
+        for clf_name in clfs
+        for normalization_method in norm_methods
+        if not is_prohibited(
+            classifier=clf_name,
+            normalization_method=normalization_method,
+            evaluation_method=evaluation_method,
+            dataset=current_dataset,
         )
+    )
 
 
 @pytest.mark.parametrize(
@@ -274,9 +307,9 @@ def test_run_classifier_all_classifiers_all_normalization(evaluation_method, moc
 def test_run_classifier_one_classifier_one_normalization(
     current_dataset, classifier, selected_normalizations, evaluation_method
 ):
-    original_X, y = datasets_dict[current_dataset]
+    X, y = datasets_dict[current_dataset]
     result_lst = run_classifier(
-        original_X,
+        X,
         y,
         dataset=current_dataset,
         selected_classifiers=classifier,
@@ -300,13 +333,13 @@ def test_run_classifier_one_classifier_all_normalization(
     current_dataset, classifiers, evaluation_method, mocker
 ):
     normalization_method = ["all"]
-    original_X, y = datasets_dict[current_dataset]
+    X, y = datasets_dict[current_dataset]
     mock_run = mocker.patch("ml_comparison.classifiers.classify")
     mock_get_cost_tier = mocker.patch("ml_comparison.classifiers.get_cost_tier")
     mock_get_cost_tier.return_value = 2
     norm_methods = list(normalization_methods)
     run_classifier(
-        original_X,
+        X,
         y,
         dataset=current_dataset,
         selected_classifiers=classifiers,
@@ -317,7 +350,10 @@ def test_run_classifier_one_classifier_all_normalization(
     norm_methods = list(normalization_methods)
 
     assert all(
-        any(call.args[5] == normalization_method for call in mock_run.call_args_list)
+        any(
+            call.kwargs["normalization_method"] == normalization_method
+            for call in mock_run.call_args_list
+        )
         for normalization_method in norm_methods
     )
 
@@ -338,9 +374,9 @@ def test_run_classifier_all_classifiers_one_normalization(
     mock_get_cost_tier = mocker.patch("ml_comparison.classifiers.get_cost_tier")
     mock_get_cost_tier.return_value = 2
     classifier = ["all"]
-    original_X, y = datasets_dict[current_dataset]
+    X, y = datasets_dict[current_dataset]
     run_classifier(
-        original_X,
+        X,
         y,
         dataset=current_dataset,
         selected_classifiers=classifier,
@@ -349,16 +385,17 @@ def test_run_classifier_all_classifiers_one_normalization(
     )
 
     clfs = list(classifier_map)
-    clfs_no_ann = [clf for clf in clfs if clf not in disabled_loo_choices]
 
-    if evaluation_method == "leave-one-out":
-        assert all(
-            any(call.args[1] == clf_name for call in mock_run.call_args_list)
-            for clf_name in clfs_no_ann
+    assert all(
+        any(
+            call.kwargs["classifier_name"] == clf_name
+            for call in mock_run.call_args_list
         )
-
-    else:
-        assert all(
-            any(call.args[1] == clf_name for call in mock_run.call_args_list)
-            for clf_name in clfs
+        for clf_name in clfs
+        if not is_prohibited(
+            classifier=clf_name,
+            evaluation_method=evaluation_method,
+            normalization_method=normalization_method,
+            dataset=current_dataset,
         )
+    )
