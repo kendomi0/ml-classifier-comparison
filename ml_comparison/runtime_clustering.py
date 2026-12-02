@@ -92,7 +92,6 @@ def analyze_runtimes(df):
 
 
 def get_tier_min_and_max(df):
-    print(df)
     results = df.groupby(["dataset", "cost_tier"]).agg(
         min_median=("median_time", "min"), max_median=("median_time", "max")
     )
