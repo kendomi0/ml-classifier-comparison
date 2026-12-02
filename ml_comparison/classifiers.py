@@ -301,9 +301,7 @@ def classify(
     end_cpu_time = time.process_time() - start_cpu_time
     end_wall_clock_time = time.perf_counter() - start_wall_clock_time
     result.runtime = end_cpu_time
-    current_combination = (
-        f"{current_dataset}, {evaluation_method}, {classifier_name}, {normalization_method}"
-    )
+    current_combination = f"{current_dataset}, {evaluation_method}, {classifier_name}, {normalization_method}"
     if ML_COMPARISON_DEBUG:
         time_message = f"""
             Combination: {current_combination}

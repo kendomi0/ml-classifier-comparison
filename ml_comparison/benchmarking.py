@@ -28,7 +28,7 @@ for dataset_name, data in datasets_dict.items():
                         y=y,
                         current_dataset=dataset_name,
                         normalization_method=normalization_method,
-                        evaluation_method=evaluation_method
+                        evaluation_method=evaluation_method,
                     )
                     result_dict = {
                         "dataset": result.dataset,
