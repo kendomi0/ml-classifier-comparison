@@ -284,6 +284,10 @@ def classify(
 ):
     classify_default = evaluation_methods[evaluation_method][0]
     classify_knn = evaluation_methods[evaluation_method][1]
+    start_cpu_time, start_wall_clock_time = (
+        time.process_time(),
+        time.perf_counter(),
+    )
     if classifier_name == "k-nearest-neighbor":
         result = classify_knn(
             classifier_name, X, y, current_dataset, normalization_method
@@ -294,6 +298,18 @@ def classify(
         result = classify_default(
             model, classifier_name, X, y, current_dataset, normalization_method
         )
+    end_cpu_time = time.process_time() - start_cpu_time
+    end_wall_clock_time = time.perf_counter() - start_wall_clock_time
+    result.runtime = end_cpu_time
+    current_combination = f"{current_dataset}, {evaluation_method}, {classifier_name}, {normalization_method}"
+    if ML_COMPARISON_DEBUG:
+        time_message = f"""
+            Combination: {current_combination}
+            CPU time (Runtime): {(1000*result.runtime):.3f} ms, {result.runtime:.3f} sec
+            Wall clock time: {1000*end_wall_clock_time:.2f} ms, {end_wall_clock_time:.3f} sec
+            ***
+        """
+        print(inspect.cleandoc(time_message))
     return result
 
 
@@ -328,13 +344,6 @@ def run_classifier(
                 if is_one_combination:
                     raise ValueError("The combination is prohibited")
                 continue
-            start_cpu_time, start_wall_clock_time = (
-                time.process_time(),
-                time.perf_counter(),
-            )
-            current_combination = (
-                f"{dataset}, {evaluation_method}, {classifier}, {normalization}"
-            )
             with warnings.catch_warnings(action="ignore", category=ConvergenceWarning):
                 result = classify(
                     classifier_function=classifier_map[classifier],
@@ -345,17 +354,6 @@ def run_classifier(
                     normalization_method=normalization,
                     evaluation_method=evaluation_method,
                 )
-            end_cpu_time = time.process_time() - start_cpu_time
-            end_wall_clock_time = time.perf_counter() - start_wall_clock_time
-            result.runtime = end_cpu_time
             result.cost_tier = get_cost_tier(result)
             results.append(result)
-            if ML_COMPARISON_DEBUG:
-                time_message = f"""
-                    Combination: {current_combination}
-                    CPU time (Runtime): {(1000*result.runtime):.3f} ms, {result.runtime:.3f} sec
-                    Wall clock time: {1000*end_wall_clock_time:.2f} ms, {end_wall_clock_time:.3f} sec
-                    ***
-                """
-                print(inspect.cleandoc(time_message))
     return results
