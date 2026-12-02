@@ -8,12 +8,11 @@ from ml_comparison.classifiers import (
     classifier_map,
     normalization_methods,
     evaluation_methods,
-    is_prohibited
+    is_prohibited,
 )
 
-from ml_comparison.data import (
-    datasets_dict
-)
+from ml_comparison.data import datasets_dict
+
 
 def test_create_result_dict():
     result = ClassificationResult(
@@ -32,7 +31,7 @@ def test_create_result_dict():
         "evaluation_method": "holdout",
         "normalization_method": "minmax",
         "runtime": 0.142,
-        "run": 4
+        "run": 4,
     }
     assert result_dict == expected_result_dict
 
