@@ -295,9 +295,10 @@ def classify(
     else:
         scaler = clone(normalization_methods[normalization_method])
         model = make_pipeline(scaler, clone(classifier_function))
-        result = classify_default(
-            model, classifier_name, X, y, current_dataset, normalization_method
-        )
+        with warnings.catch_warnings(action="ignore", category=ConvergenceWarning):
+            result = classify_default(
+                model, classifier_name, X, y, current_dataset, normalization_method
+            )
     end_cpu_time = time.process_time() - start_cpu_time
     end_wall_clock_time = time.perf_counter() - start_wall_clock_time
     result.runtime = end_cpu_time
@@ -344,16 +345,15 @@ def run_classifier(
                 if is_one_combination:
                     raise ValueError("The combination is prohibited")
                 continue
-            with warnings.catch_warnings(action="ignore", category=ConvergenceWarning):
-                result = classify(
-                    classifier_function=classifier_map[classifier],
-                    classifier_name=classifier,
-                    X=X,
-                    y=y,
-                    current_dataset=dataset,
-                    normalization_method=normalization,
-                    evaluation_method=evaluation_method,
-                )
+            result = classify(
+                classifier_function=classifier_map[classifier],
+                classifier_name=classifier,
+                X=X,
+                y=y,
+                current_dataset=dataset,
+                normalization_method=normalization,
+                evaluation_method=evaluation_method,
+            )
             result.cost_tier = get_cost_tier(result)
             results.append(result)
     return results
