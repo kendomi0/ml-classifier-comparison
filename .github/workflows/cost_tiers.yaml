@@ -1,0 +1,45 @@
+name: Update cost tiers
+
+on:
+  workflow_dispatch:
+  pull_request: # temporary, for testing only
+
+env:
+  OMP_NUM_THREADS: 1
+  OPENBLAS_NUM_THREADS: 1
+  MKL_NUM_THREADS: 1
+
+permissions:
+  contents: write
+
+jobs:
+  execute-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+            ref: ${{ github.head_ref || github.ref_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+            python-version: '3.14'
+            cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run benchmarking
+        run: python -m ml_comparison.benchmarking
+
+      - name: Run runtime clustering
+        run: python -m ml_comparison.runtime_clustering
+
+      - name: Upload results # temporary, will be replaced with commit later
+        uses: actions/upload-artifact@v7
+        with:
+          name: cost-calculations
+          path: ml_comparison/cost_calculations/
+
+
