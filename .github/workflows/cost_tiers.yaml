@@ -15,6 +15,7 @@ permissions:
 jobs:
   execute-files:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -36,10 +37,15 @@ jobs:
       - name: Run runtime clustering
         run: python -m ml_comparison.runtime_clustering
 
-      - name: Upload results # temporary, will be replaced with commit later
-        uses: actions/upload-artifact@v7
+      - name: Commit output
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          name: cost-calculations
-          path: ml_comparison/cost_calculations/
+          commit_message: Update cost tiers
+          file_pattern: >-
+            ml_comparison/cost_calculations/gaps.json
+            ml_comparison/cost_calculations/raw_results.csv
+            ml_comparison/cost_calculations/results_with_costs.csv
+            ml_comparison/cost_calculations/silhouette_scores.csv
+            ml_comparison/cost_calculations/tier_mins_maxes.csv
 
 
