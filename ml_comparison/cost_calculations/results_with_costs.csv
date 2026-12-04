@@ -1,271 +1,271 @@
 dataset,classifier,evaluation_method,normalization_method,median_time,cost_tier
-anisotropic,artificial neural networks,holdout,minmax,0.00916269999993345,2
-anisotropic,artificial neural networks,holdout,unnormalized,0.0076748500000006995,2
-anisotropic,artificial neural networks,holdout,zscore,0.0082501499999807,2
-anisotropic,artificial neural networks,kfold,minmax,0.0886049999999727,3
-anisotropic,artificial neural networks,kfold,unnormalized,0.07134375000003955,3
-anisotropic,artificial neural networks,kfold,zscore,0.07086904999999885,3
-anisotropic,artificial neural networks,random subsampling,minmax,0.08424789999997981,3
-anisotropic,artificial neural networks,random subsampling,unnormalized,0.0656468999999901,3
-anisotropic,artificial neural networks,random subsampling,zscore,0.07635435000003095,3
-anisotropic,decision tree,holdout,minmax,0.0025016499999992,1
-anisotropic,decision tree,holdout,unnormalized,0.0022311000000172,1
-anisotropic,decision tree,holdout,zscore,0.00252235000004925,1
-anisotropic,decision tree,kfold,minmax,0.018986900000015752,2
-anisotropic,decision tree,kfold,unnormalized,0.01484629999998785,2
-anisotropic,decision tree,kfold,zscore,0.019874949999973503,2
-anisotropic,decision tree,leave-one-out,minmax,0.47654245000001083,4
-anisotropic,decision tree,leave-one-out,unnormalized,0.39424380000002657,4
-anisotropic,decision tree,leave-one-out,zscore,0.5175042500000018,4
-anisotropic,decision tree,random subsampling,minmax,0.020251650000034198,2
-anisotropic,decision tree,random subsampling,unnormalized,0.018481549999989952,2
-anisotropic,decision tree,random subsampling,zscore,0.02131450000001675,2
-anisotropic,k-nearest-neighbor,holdout,minmax,0.04765240000000395,3
-anisotropic,k-nearest-neighbor,holdout,unnormalized,0.04134420000002585,3
-anisotropic,k-nearest-neighbor,holdout,zscore,0.05146589999998235,3
-anisotropic,k-nearest-neighbor,kfold,minmax,0.4473614500000167,4
-anisotropic,k-nearest-neighbor,kfold,unnormalized,0.40719689999991715,4
-anisotropic,k-nearest-neighbor,kfold,zscore,0.4625793000000158,4
-anisotropic,k-nearest-neighbor,leave-one-out,minmax,0.644151450000038,4
-anisotropic,k-nearest-neighbor,leave-one-out,unnormalized,0.56529519999998,4
-anisotropic,k-nearest-neighbor,leave-one-out,zscore,0.7314848999999981,4
-anisotropic,k-nearest-neighbor,random subsampling,minmax,0.44103169999999636,4
-anisotropic,k-nearest-neighbor,random subsampling,unnormalized,0.3961020499999677,4
-anisotropic,k-nearest-neighbor,random subsampling,zscore,0.4682124000000272,4
-anisotropic,naive bayes,holdout,minmax,0.0024710000000140496,1
-anisotropic,naive bayes,holdout,unnormalized,0.0017619999999851,1
-anisotropic,naive bayes,holdout,zscore,0.00264769999995445,1
-anisotropic,naive bayes,kfold,minmax,0.017811950000009298,2
-anisotropic,naive bayes,kfold,unnormalized,0.01522650000003975,2
-anisotropic,naive bayes,kfold,zscore,0.019204400000035052,2
-anisotropic,naive bayes,leave-one-out,minmax,0.48435649999998986,4
-anisotropic,naive bayes,leave-one-out,unnormalized,0.4028771499999948,4
-anisotropic,naive bayes,leave-one-out,zscore,0.5258628499999531,4
-anisotropic,naive bayes,random subsampling,minmax,0.02292520000003145,2
-anisotropic,naive bayes,random subsampling,unnormalized,0.0196705999999835,2
-anisotropic,naive bayes,random subsampling,zscore,0.025168600000029,2
-anisotropic,support vector machine,holdout,minmax,0.0026506499999640496,1
-anisotropic,support vector machine,holdout,unnormalized,0.00220735000004875,1
-anisotropic,support vector machine,holdout,zscore,0.0027256500000021,1
-anisotropic,support vector machine,kfold,minmax,0.01782205000000655,2
-anisotropic,support vector machine,kfold,unnormalized,0.0156627000000071,2
-anisotropic,support vector machine,kfold,zscore,0.02044890000007625,2
-anisotropic,support vector machine,random subsampling,minmax,0.019187100000010553,2
-anisotropic,support vector machine,random subsampling,unnormalized,0.0162172500000679,2
-anisotropic,support vector machine,random subsampling,zscore,0.02200584999997085,2
-blobs,artificial neural networks,holdout,minmax,0.02452435000003555,2
-blobs,artificial neural networks,holdout,unnormalized,0.014977999999985,2
-blobs,artificial neural networks,holdout,zscore,0.0143277999999895,2
-blobs,artificial neural networks,kfold,minmax,0.2122642500000324,3
-blobs,artificial neural networks,kfold,unnormalized,0.1539506999999957,3
-blobs,artificial neural networks,kfold,zscore,0.14051679999994343,3
-blobs,artificial neural networks,random subsampling,minmax,0.18665919999995134,3
-blobs,artificial neural networks,random subsampling,unnormalized,0.1292144500000631,3
-blobs,artificial neural networks,random subsampling,zscore,0.12394955000002025,3
-blobs,decision tree,holdout,minmax,0.0031378499999732,1
-blobs,decision tree,holdout,unnormalized,0.0027618999999958,1
-blobs,decision tree,holdout,zscore,0.0030232999999952,1
-blobs,decision tree,kfold,minmax,0.019833150000010798,2
-blobs,decision tree,kfold,unnormalized,0.01612340000002625,2
-blobs,decision tree,kfold,zscore,0.02130035000004675,2
-blobs,decision tree,leave-one-out,minmax,1.9318715000000566,4
-blobs,decision tree,leave-one-out,unnormalized,1.627142450000008,4
-blobs,decision tree,leave-one-out,zscore,2.074076400000024,4
-blobs,decision tree,random subsampling,minmax,0.0244347999999945,2
-blobs,decision tree,random subsampling,unnormalized,0.0206835000000182,2
-blobs,decision tree,random subsampling,zscore,0.02603155000002735,2
-blobs,k-nearest-neighbor,holdout,minmax,0.0481384500000672,2
-blobs,k-nearest-neighbor,holdout,unnormalized,0.0441410000000246,2
-blobs,k-nearest-neighbor,holdout,zscore,0.054486300000007704,2
-blobs,k-nearest-neighbor,kfold,minmax,0.5025911500000007,3
-blobs,k-nearest-neighbor,kfold,unnormalized,0.44356984999996024,3
-blobs,k-nearest-neighbor,kfold,zscore,0.5210998499999846,3
-blobs,k-nearest-neighbor,leave-one-out,minmax,2.443308650000006,4
-blobs,k-nearest-neighbor,leave-one-out,unnormalized,2.0821172500000102,4
-blobs,k-nearest-neighbor,leave-one-out,zscore,2.5761291000000024,4
-blobs,k-nearest-neighbor,random subsampling,minmax,0.49072320000004765,3
-blobs,k-nearest-neighbor,random subsampling,unnormalized,0.4539543500000036,3
-blobs,k-nearest-neighbor,random subsampling,zscore,0.5058465499999443,3
-blobs,naive bayes,holdout,minmax,0.00303450000001245,1
-blobs,naive bayes,holdout,unnormalized,0.00221984999996035,1
-blobs,naive bayes,holdout,zscore,0.00312059999998835,1
-blobs,naive bayes,kfold,minmax,0.019548450000002,2
-blobs,naive bayes,kfold,unnormalized,0.0169755499999837,2
-blobs,naive bayes,kfold,zscore,0.02035964999998895,2
-blobs,naive bayes,leave-one-out,minmax,1.8265399000000004,4
-blobs,naive bayes,leave-one-out,unnormalized,1.5251764499999467,4
-blobs,naive bayes,leave-one-out,zscore,1.9515925499999867,4
-blobs,naive bayes,random subsampling,minmax,0.023160400000051498,2
-blobs,naive bayes,random subsampling,unnormalized,0.020458649999966348,2
-blobs,naive bayes,random subsampling,zscore,0.0246440500000062,2
-blobs,support vector machine,holdout,minmax,0.0032484500000577498,1
-blobs,support vector machine,holdout,unnormalized,0.00283560000002575,1
-blobs,support vector machine,holdout,zscore,0.003387699999962,1
-blobs,support vector machine,kfold,minmax,0.02556570000001555,2
-blobs,support vector machine,kfold,unnormalized,0.020633750000001748,2
-blobs,support vector machine,kfold,zscore,0.0272984500000461,2
-blobs,support vector machine,random subsampling,minmax,0.02780480000001255,2
-blobs,support vector machine,random subsampling,unnormalized,0.025604200000032003,2
-blobs,support vector machine,random subsampling,zscore,0.02783345000005965,2
-noisy circles,artificial neural networks,holdout,minmax,0.054556750000000154,2
-noisy circles,artificial neural networks,holdout,unnormalized,0.04740395000000005,2
-noisy circles,artificial neural networks,holdout,zscore,0.048800750000000045,2
-noisy circles,artificial neural networks,kfold,minmax,0.5644563999999974,3
-noisy circles,artificial neural networks,kfold,unnormalized,0.5023575500000028,3
-noisy circles,artificial neural networks,kfold,zscore,0.5084611999999993,3
-noisy circles,artificial neural networks,random subsampling,minmax,0.49735059999999987,3
-noisy circles,artificial neural networks,random subsampling,unnormalized,0.46027154999999986,3
-noisy circles,artificial neural networks,random subsampling,zscore,0.440910950000001,3
-noisy circles,decision tree,holdout,minmax,0.0036712999999999997,1
-noisy circles,decision tree,holdout,unnormalized,0.00335019999999995,1
-noisy circles,decision tree,holdout,zscore,0.0038465499999998497,1
-noisy circles,decision tree,kfold,minmax,0.03000970000000075,2
-noisy circles,decision tree,kfold,unnormalized,0.0265433500000007,2
-noisy circles,decision tree,kfold,zscore,0.03127465000000025,2
-noisy circles,decision tree,leave-one-out,minmax,2.7962083500000006,4
-noisy circles,decision tree,leave-one-out,unnormalized,2.487393499999996,4
-noisy circles,decision tree,leave-one-out,zscore,2.931724750000015,4
-noisy circles,decision tree,random subsampling,minmax,0.03103220000000025,2
-noisy circles,decision tree,random subsampling,unnormalized,0.025786600000000402,2
-noisy circles,decision tree,random subsampling,zscore,0.03322944999999985,2
-noisy circles,k-nearest-neighbor,holdout,minmax,0.0561492500000002,2
-noisy circles,k-nearest-neighbor,holdout,unnormalized,0.051092199999999796,2
-noisy circles,k-nearest-neighbor,holdout,zscore,0.05951925000000005,2
-noisy circles,k-nearest-neighbor,kfold,minmax,0.5015461500000029,3
-noisy circles,k-nearest-neighbor,kfold,unnormalized,0.44577340000000376,3
-noisy circles,k-nearest-neighbor,kfold,zscore,0.5217876000000032,3
-noisy circles,k-nearest-neighbor,leave-one-out,minmax,2.4847031500000156,4
-noisy circles,k-nearest-neighbor,leave-one-out,unnormalized,2.0445638499999887,4
-noisy circles,k-nearest-neighbor,leave-one-out,zscore,2.644234250000011,4
-noisy circles,k-nearest-neighbor,random subsampling,minmax,0.4985343499999981,3
-noisy circles,k-nearest-neighbor,random subsampling,unnormalized,0.4557970499999975,3
-noisy circles,k-nearest-neighbor,random subsampling,zscore,0.5106279499999999,3
-noisy circles,naive bayes,holdout,minmax,0.00485279999999985,1
-noisy circles,naive bayes,holdout,unnormalized,0.0021189499999999,1
-noisy circles,naive bayes,holdout,zscore,0.0029748,1
-noisy circles,naive bayes,kfold,minmax,0.019869250000002753,2
-noisy circles,naive bayes,kfold,unnormalized,0.01592935000000035,2
-noisy circles,naive bayes,kfold,zscore,0.02100964999999985,2
-noisy circles,naive bayes,leave-one-out,minmax,1.7851449499999958,4
-noisy circles,naive bayes,leave-one-out,unnormalized,1.478260800000001,4
-noisy circles,naive bayes,leave-one-out,zscore,1.9255319499999994,4
-noisy circles,naive bayes,random subsampling,minmax,0.0240384000000002,2
-noisy circles,naive bayes,random subsampling,unnormalized,0.021938799999999953,2
-noisy circles,naive bayes,random subsampling,zscore,0.0252629999999998,2
-noisy circles,support vector machine,holdout,minmax,0.0092321999999999,1
-noisy circles,support vector machine,holdout,unnormalized,0.0090600499999999,1
-noisy circles,support vector machine,holdout,zscore,0.00970275000000015,1
-noisy circles,support vector machine,kfold,minmax,0.0894764000000023,2
-noisy circles,support vector machine,kfold,unnormalized,0.08872219999999935,2
-noisy circles,support vector machine,kfold,zscore,0.0837795999999997,2
-noisy circles,support vector machine,random subsampling,minmax,0.0870650500000005,2
-noisy circles,support vector machine,random subsampling,unnormalized,0.08421254999999969,2
-noisy circles,support vector machine,random subsampling,zscore,0.08669159999999995,2
-noisy moons,artificial neural networks,holdout,minmax,0.051576750000009455,2
-noisy moons,artificial neural networks,holdout,unnormalized,0.0308122000000139,2
-noisy moons,artificial neural networks,holdout,zscore,0.0213658499999951,2
-noisy moons,artificial neural networks,kfold,minmax,0.5820316999999875,3
-noisy moons,artificial neural networks,kfold,unnormalized,0.3010684500000025,3
-noisy moons,artificial neural networks,kfold,zscore,0.23679755000000563,3
-noisy moons,artificial neural networks,random subsampling,minmax,0.48155600000001186,3
-noisy moons,artificial neural networks,random subsampling,unnormalized,0.2607157999999856,3
-noisy moons,artificial neural networks,random subsampling,zscore,0.21303460000001445,3
-noisy moons,decision tree,holdout,minmax,0.00290069999999785,1
-noisy moons,decision tree,holdout,unnormalized,0.00254999999998515,1
-noisy moons,decision tree,holdout,zscore,0.0030838499999958,1
-noisy moons,decision tree,kfold,minmax,0.02197815000002375,2
-noisy moons,decision tree,kfold,unnormalized,0.0185041999999953,2
-noisy moons,decision tree,kfold,zscore,0.0239449500000148,2
-noisy moons,decision tree,leave-one-out,minmax,2.1778725499999894,4
-noisy moons,decision tree,leave-one-out,unnormalized,1.8766071500000123,4
-noisy moons,decision tree,leave-one-out,zscore,2.3288842999999986,4
-noisy moons,decision tree,random subsampling,minmax,0.025197750000017997,2
-noisy moons,decision tree,random subsampling,unnormalized,0.02141994999999495,2
-noisy moons,decision tree,random subsampling,zscore,0.027677799999992148,2
-noisy moons,k-nearest-neighbor,holdout,minmax,0.0519634499999881,2
-noisy moons,k-nearest-neighbor,holdout,unnormalized,0.0470221999999864,2
-noisy moons,k-nearest-neighbor,holdout,zscore,0.05685754999998945,2
-noisy moons,k-nearest-neighbor,kfold,minmax,0.4904970500000445,3
-noisy moons,k-nearest-neighbor,kfold,unnormalized,0.435138199999983,3
-noisy moons,k-nearest-neighbor,kfold,zscore,0.5030658000000017,3
-noisy moons,k-nearest-neighbor,leave-one-out,minmax,2.3612402499999803,4
-noisy moons,k-nearest-neighbor,leave-one-out,unnormalized,2.0455198000000223,4
-noisy moons,k-nearest-neighbor,leave-one-out,zscore,2.478588950000045,4
-noisy moons,k-nearest-neighbor,random subsampling,minmax,0.48810664999999176,3
-noisy moons,k-nearest-neighbor,random subsampling,unnormalized,0.4328354500000273,3
-noisy moons,k-nearest-neighbor,random subsampling,zscore,0.5064826999999923,3
-noisy moons,naive bayes,holdout,minmax,0.00271319999998805,1
-noisy moons,naive bayes,holdout,unnormalized,0.0020318999999915,1
-noisy moons,naive bayes,holdout,zscore,0.0028962000000092,1
-noisy moons,naive bayes,kfold,minmax,0.0204238999999972,2
-noisy moons,naive bayes,kfold,unnormalized,0.01733040000002005,2
-noisy moons,naive bayes,kfold,zscore,0.0202420500000073,2
-noisy moons,naive bayes,leave-one-out,minmax,1.7550296000000287,4
-noisy moons,naive bayes,leave-one-out,unnormalized,1.4821280000000172,4
-noisy moons,naive bayes,leave-one-out,zscore,1.9052910999999992,4
-noisy moons,naive bayes,random subsampling,minmax,0.0217456999999967,2
-noisy moons,naive bayes,random subsampling,unnormalized,0.01931804999998115,2
-noisy moons,naive bayes,random subsampling,zscore,0.02320284999998985,2
-noisy moons,support vector machine,holdout,minmax,0.00405349999999765,1
-noisy moons,support vector machine,holdout,unnormalized,0.0033937000000036502,1
-noisy moons,support vector machine,holdout,zscore,0.00418874999999725,1
-noisy moons,support vector machine,kfold,minmax,0.034219400000012,2
-noisy moons,support vector machine,kfold,unnormalized,0.027889999999985052,2
-noisy moons,support vector machine,kfold,zscore,0.0354680500000199,2
-noisy moons,support vector machine,random subsampling,minmax,0.0377957000000037,2
-noisy moons,support vector machine,random subsampling,unnormalized,0.03213549999998115,2
-noisy moons,support vector machine,random subsampling,zscore,0.0386267999999745,2
-varied,artificial neural networks,holdout,minmax,0.04017569999996335,2
-varied,artificial neural networks,holdout,unnormalized,0.035683949999963646,2
-varied,artificial neural networks,holdout,zscore,0.0334675499999548,2
-varied,artificial neural networks,kfold,minmax,0.37583940000001803,3
-varied,artificial neural networks,kfold,unnormalized,0.3328753999999776,3
-varied,artificial neural networks,kfold,zscore,0.33484980000002906,3
-varied,artificial neural networks,random subsampling,minmax,0.32032760000004146,3
-varied,artificial neural networks,random subsampling,unnormalized,0.3118436500000143,3
-varied,artificial neural networks,random subsampling,zscore,0.31783254999999144,3
-varied,decision tree,holdout,minmax,0.00365574999995025,1
-varied,decision tree,holdout,unnormalized,0.00335864999999555,1
-varied,decision tree,holdout,zscore,0.0036757500000135,1
-varied,decision tree,kfold,minmax,0.020415000000014,2
-varied,decision tree,kfold,unnormalized,0.0177858000000128,2
-varied,decision tree,kfold,zscore,0.0220483500000341,2
-varied,decision tree,leave-one-out,minmax,0.9602973499999621,4
-varied,decision tree,leave-one-out,unnormalized,0.8226823500000364,4
-varied,decision tree,leave-one-out,zscore,1.0246574500000634,4
-varied,decision tree,random subsampling,minmax,0.025575300000013998,2
-varied,decision tree,random subsampling,unnormalized,0.0223166500000502,2
-varied,decision tree,random subsampling,zscore,0.0262579500000015,2
-varied,k-nearest-neighbor,holdout,minmax,0.050420099999996595,2
-varied,k-nearest-neighbor,holdout,unnormalized,0.0413941000000477,2
-varied,k-nearest-neighbor,holdout,zscore,0.05375920000005855,2
-varied,k-nearest-neighbor,kfold,minmax,0.45827180000003404,3
-varied,k-nearest-neighbor,kfold,unnormalized,0.4059188500000345,3
-varied,k-nearest-neighbor,kfold,zscore,0.4963990499999795,3
-varied,k-nearest-neighbor,leave-one-out,minmax,1.1099900000000957,4
-varied,k-nearest-neighbor,leave-one-out,unnormalized,0.9857049499999562,4
-varied,k-nearest-neighbor,leave-one-out,zscore,1.1832933499999854,4
-varied,k-nearest-neighbor,random subsampling,minmax,0.45364334999999295,3
-varied,k-nearest-neighbor,random subsampling,unnormalized,0.40955764999995375,3
-varied,k-nearest-neighbor,random subsampling,zscore,0.4822912000000201,3
-varied,naive bayes,holdout,minmax,0.0035962500000437,1
-varied,naive bayes,holdout,unnormalized,0.0028591500000060997,1
-varied,naive bayes,holdout,zscore,0.00373280000002295,1
-varied,naive bayes,kfold,minmax,0.01795519999996025,2
-varied,naive bayes,kfold,unnormalized,0.015007799999921152,2
-varied,naive bayes,kfold,zscore,0.0202059000000076,2
-varied,naive bayes,leave-one-out,minmax,0.8431849500000226,4
-varied,naive bayes,leave-one-out,unnormalized,0.7013890499999889,4
-varied,naive bayes,leave-one-out,zscore,0.9026013500000545,4
-varied,naive bayes,random subsampling,minmax,0.0232826000000159,2
-varied,naive bayes,random subsampling,unnormalized,0.0214709999999627,2
-varied,naive bayes,random subsampling,zscore,0.0246760500000391,2
-varied,support vector machine,holdout,minmax,0.0042967999999632,1
-varied,support vector machine,holdout,unnormalized,0.0039926000000036,1
-varied,support vector machine,holdout,zscore,0.004457250000029901,1
-varied,support vector machine,kfold,minmax,0.034380650000002747,2
-varied,support vector machine,kfold,unnormalized,0.029564950000008097,2
-varied,support vector machine,kfold,zscore,0.0347664500000064,2
-varied,support vector machine,random subsampling,minmax,0.032247400000016954,2
-varied,support vector machine,random subsampling,unnormalized,0.03052639999998515,2
-varied,support vector machine,random subsampling,zscore,0.03224445000000735,2
+anisotropic,artificial neural networks,holdout,minmax,0.0032266345000379996,1
+anisotropic,artificial neural networks,holdout,unnormalized,0.0027019784999993,1
+anisotropic,artificial neural networks,holdout,zscore,0.0030318074999797,1
+anisotropic,artificial neural networks,kfold,minmax,0.031402303499987655,3
+anisotropic,artificial neural networks,kfold,unnormalized,0.0250953530000117,3
+anisotropic,artificial neural networks,kfold,zscore,0.02922504750000595,3
+anisotropic,artificial neural networks,random subsampling,minmax,0.031498943499968804,3
+anisotropic,artificial neural networks,random subsampling,unnormalized,0.0259332800000038,3
+anisotropic,artificial neural networks,random subsampling,zscore,0.02911444149998485,3
+anisotropic,decision tree,holdout,minmax,0.00113746100001315,1
+anisotropic,decision tree,holdout,unnormalized,0.0010136254999792,1
+anisotropic,decision tree,holdout,zscore,0.00120053150001805,1
+anisotropic,decision tree,kfold,minmax,0.0086049169999853,2
+anisotropic,decision tree,kfold,unnormalized,0.00747384050001185,2
+anisotropic,decision tree,kfold,zscore,0.009289513999988199,2
+anisotropic,decision tree,leave-one-out,minmax,0.24281741500001885,4
+anisotropic,decision tree,leave-one-out,unnormalized,0.21089072600000236,4
+anisotropic,decision tree,leave-one-out,zscore,0.2658657185000095,4
+anisotropic,decision tree,random subsampling,minmax,0.010405608500008101,2
+anisotropic,decision tree,random subsampling,unnormalized,0.00939548299999155,2
+anisotropic,decision tree,random subsampling,zscore,0.0110624040000004,2
+anisotropic,k-nearest-neighbor,holdout,minmax,0.02451343999999265,3
+anisotropic,k-nearest-neighbor,holdout,unnormalized,0.023666184999996148,3
+anisotropic,k-nearest-neighbor,holdout,zscore,0.025692012999996898,3
+anisotropic,k-nearest-neighbor,kfold,minmax,0.25427895800001465,4
+anisotropic,k-nearest-neighbor,kfold,unnormalized,0.2340287264999858,4
+anisotropic,k-nearest-neighbor,kfold,zscore,0.2629576464999843,4
+anisotropic,k-nearest-neighbor,leave-one-out,minmax,0.34763753100003214,4
+anisotropic,k-nearest-neighbor,leave-one-out,unnormalized,0.314106299499997,4
+anisotropic,k-nearest-neighbor,leave-one-out,zscore,0.3730061644999978,4
+anisotropic,k-nearest-neighbor,random subsampling,minmax,0.25170968499998025,4
+anisotropic,k-nearest-neighbor,random subsampling,unnormalized,0.23296287450000358,4
+anisotropic,k-nearest-neighbor,random subsampling,zscore,0.2624463800000001,4
+anisotropic,naive bayes,holdout,minmax,0.00106785200000555,1
+anisotropic,naive bayes,holdout,unnormalized,0.0009773810000126,1
+anisotropic,naive bayes,holdout,zscore,0.0011292789999686,1
+anisotropic,naive bayes,kfold,minmax,0.008042693999982451,2
+anisotropic,naive bayes,kfold,unnormalized,0.006762874000003151,2
+anisotropic,naive bayes,kfold,zscore,0.00904424149999265,2
+anisotropic,naive bayes,leave-one-out,minmax,0.21954197750002885,4
+anisotropic,naive bayes,leave-one-out,unnormalized,0.18769619450000616,4
+anisotropic,naive bayes,leave-one-out,zscore,0.24386953949996837,4
+anisotropic,naive bayes,random subsampling,minmax,0.009790105000007501,2
+anisotropic,naive bayes,random subsampling,unnormalized,0.008711186499994,2
+anisotropic,naive bayes,random subsampling,zscore,0.0104322080000258,2
+anisotropic,support vector machine,holdout,minmax,0.0011165300000186,1
+anisotropic,support vector machine,holdout,unnormalized,0.00102616449999,1
+anisotropic,support vector machine,holdout,zscore,0.001202223000007,1
+anisotropic,support vector machine,kfold,minmax,0.008277045499994501,2
+anisotropic,support vector machine,kfold,unnormalized,0.00704950899998375,2
+anisotropic,support vector machine,kfold,zscore,0.008919789999993051,2
+anisotropic,support vector machine,random subsampling,minmax,0.010087851999969599,2
+anisotropic,support vector machine,random subsampling,unnormalized,0.00900093150002585,2
+anisotropic,support vector machine,random subsampling,zscore,0.0108753085000046,2
+blobs,artificial neural networks,holdout,minmax,0.00797198799998,2
+blobs,artificial neural networks,holdout,unnormalized,0.00498641000001495,2
+blobs,artificial neural networks,holdout,zscore,0.004859314000015,2
+blobs,artificial neural networks,kfold,minmax,0.07127066549998054,3
+blobs,artificial neural networks,kfold,unnormalized,0.05037526800001045,3
+blobs,artificial neural networks,kfold,zscore,0.05004854300000255,3
+blobs,artificial neural networks,random subsampling,minmax,0.06436227799997596,3
+blobs,artificial neural networks,random subsampling,unnormalized,0.0473013425000203,3
+blobs,artificial neural networks,random subsampling,zscore,0.04726494750002525,3
+blobs,decision tree,holdout,minmax,0.0013860945000203,1
+blobs,decision tree,holdout,unnormalized,0.0012280370000041,1
+blobs,decision tree,holdout,zscore,0.00147701550000075,1
+blobs,decision tree,kfold,minmax,0.0110366300000066,2
+blobs,decision tree,kfold,unnormalized,0.00945490699999135,2
+blobs,decision tree,kfold,zscore,0.01169822700003915,2
+blobs,decision tree,leave-one-out,minmax,1.1197908710000206,4
+blobs,decision tree,leave-one-out,unnormalized,0.9617593884999565,4
+blobs,decision tree,leave-one-out,zscore,1.1899650970000266,4
+blobs,decision tree,random subsampling,minmax,0.01246351500000735,2
+blobs,decision tree,random subsampling,unnormalized,0.011256560000020899,2
+blobs,decision tree,random subsampling,zscore,0.0132469305000029,2
+blobs,k-nearest-neighbor,holdout,minmax,0.0283783980000009,3
+blobs,k-nearest-neighbor,holdout,unnormalized,0.025847776499972448,3
+blobs,k-nearest-neighbor,holdout,zscore,0.0291440114999943,3
+blobs,k-nearest-neighbor,kfold,minmax,0.28323004999998597,4
+blobs,k-nearest-neighbor,kfold,unnormalized,0.26067581349997226,4
+blobs,k-nearest-neighbor,kfold,zscore,0.296152608500023,4
+blobs,k-nearest-neighbor,leave-one-out,minmax,1.3440167199999848,4
+blobs,k-nearest-neighbor,leave-one-out,unnormalized,1.2041451265000092,4
+blobs,k-nearest-neighbor,leave-one-out,zscore,1.4059156975000064,4
+blobs,k-nearest-neighbor,random subsampling,minmax,0.283496303999982,4
+blobs,k-nearest-neighbor,random subsampling,unnormalized,0.2643161595000265,4
+blobs,k-nearest-neighbor,random subsampling,zscore,0.2901606860000072,4
+blobs,naive bayes,holdout,minmax,0.0012616575000094499,1
+blobs,naive bayes,holdout,unnormalized,0.00113579900002485,1
+blobs,naive bayes,holdout,zscore,0.00130738099997525,1
+blobs,naive bayes,kfold,minmax,0.00905541299999865,2
+blobs,naive bayes,kfold,unnormalized,0.00769141199998555,2
+blobs,naive bayes,kfold,zscore,0.0096804055000063,2
+blobs,naive bayes,leave-one-out,minmax,0.8707483874999866,4
+blobs,naive bayes,leave-one-out,unnormalized,0.7308338660000118,4
+blobs,naive bayes,leave-one-out,zscore,0.9411010329999954,4
+blobs,naive bayes,random subsampling,minmax,0.01109581349999185,2
+blobs,naive bayes,random subsampling,unnormalized,0.0100711725000053,2
+blobs,naive bayes,random subsampling,zscore,0.01179218350000605,2
+blobs,support vector machine,holdout,minmax,0.0015185384999938,1
+blobs,support vector machine,holdout,unnormalized,0.00137720099999675,1
+blobs,support vector machine,holdout,zscore,0.00161793699999175,1
+blobs,support vector machine,kfold,minmax,0.01233128199999095,2
+blobs,support vector machine,kfold,unnormalized,0.0107166095000081,2
+blobs,support vector machine,kfold,zscore,0.012939474500029701,2
+blobs,support vector machine,random subsampling,minmax,0.014782618499992801,2
+blobs,support vector machine,random subsampling,unnormalized,0.0124709059999759,2
+blobs,support vector machine,random subsampling,zscore,0.015369083500019049,2
+noisy circles,artificial neural networks,holdout,minmax,0.014148979000000051,2
+noisy circles,artificial neural networks,holdout,unnormalized,0.0124775364999999,2
+noisy circles,artificial neural networks,holdout,zscore,0.012830866499999951,2
+noisy circles,artificial neural networks,kfold,minmax,0.16014149049999915,3
+noisy circles,artificial neural networks,kfold,unnormalized,0.14540902849999776,3
+noisy circles,artificial neural networks,kfold,zscore,0.1445416475000005,3
+noisy circles,artificial neural networks,random subsampling,minmax,0.1420884629999994,3
+noisy circles,artificial neural networks,random subsampling,unnormalized,0.1282020584999998,3
+noisy circles,artificial neural networks,random subsampling,zscore,0.13546800600000036,3
+noisy circles,decision tree,holdout,minmax,0.001846866,1
+noisy circles,decision tree,holdout,unnormalized,0.00169868799999995,1
+noisy circles,decision tree,holdout,zscore,0.001927346,1
+noisy circles,decision tree,kfold,minmax,0.0181567405000002,2
+noisy circles,decision tree,kfold,unnormalized,0.0164155780000001,2
+noisy circles,decision tree,kfold,zscore,0.0186509264999994,2
+noisy circles,decision tree,leave-one-out,minmax,1.8973538705000053,4
+noisy circles,decision tree,leave-one-out,unnormalized,1.7481940854999998,4
+noisy circles,decision tree,leave-one-out,zscore,1.9799154945000055,4
+noisy circles,decision tree,random subsampling,minmax,0.017301111499999848,2
+noisy circles,decision tree,random subsampling,unnormalized,0.01579211799999995,2
+noisy circles,decision tree,random subsampling,zscore,0.01805681499999995,2
+noisy circles,k-nearest-neighbor,holdout,minmax,0.02770778150000005,2
+noisy circles,k-nearest-neighbor,holdout,unnormalized,0.02560992999999995,2
+noisy circles,k-nearest-neighbor,holdout,zscore,0.0290472405,2
+noisy circles,k-nearest-neighbor,kfold,minmax,0.2817873664999997,3
+noisy circles,k-nearest-neighbor,kfold,unnormalized,0.2627601699999999,3
+noisy circles,k-nearest-neighbor,kfold,zscore,0.2939638759999994,3
+noisy circles,k-nearest-neighbor,leave-one-out,minmax,1.3059179849999936,4
+noisy circles,k-nearest-neighbor,leave-one-out,unnormalized,1.1457118119999947,4
+noisy circles,k-nearest-neighbor,leave-one-out,zscore,1.375407876500006,4
+noisy circles,k-nearest-neighbor,random subsampling,minmax,0.2791098544999997,3
+noisy circles,k-nearest-neighbor,random subsampling,unnormalized,0.2586746614999997,3
+noisy circles,k-nearest-neighbor,random subsampling,zscore,0.29248607400000015,3
+noisy circles,naive bayes,holdout,minmax,0.0011762244999999499,1
+noisy circles,naive bayes,holdout,unnormalized,0.00107634899999995,1
+noisy circles,naive bayes,holdout,zscore,0.0012314569999999502,1
+noisy circles,naive bayes,kfold,minmax,0.0088563290000003,2
+noisy circles,naive bayes,kfold,unnormalized,0.007463695500002,2
+noisy circles,naive bayes,kfold,zscore,0.009476299500001,2
+noisy circles,naive bayes,leave-one-out,minmax,0.8374614414999968,4
+noisy circles,naive bayes,leave-one-out,unnormalized,0.6879162385000015,4
+noisy circles,naive bayes,leave-one-out,zscore,0.9105534654999978,4
+noisy circles,naive bayes,random subsampling,minmax,0.010666389499999849,2
+noisy circles,naive bayes,random subsampling,unnormalized,0.00939745100000005,2
+noisy circles,naive bayes,random subsampling,zscore,0.0114255429999998,2
+noisy circles,support vector machine,holdout,minmax,0.00403971949999995,1
+noisy circles,support vector machine,holdout,unnormalized,0.0038440209999999,1
+noisy circles,support vector machine,holdout,zscore,0.004299163499999949,1
+noisy circles,support vector machine,kfold,minmax,0.043140566499998145,2
+noisy circles,support vector machine,kfold,unnormalized,0.04267743100000125,2
+noisy circles,support vector machine,kfold,zscore,0.042560746000003,2
+noisy circles,support vector machine,random subsampling,minmax,0.040750335,2
+noisy circles,support vector machine,random subsampling,unnormalized,0.0393406764999999,2
+noisy circles,support vector machine,random subsampling,zscore,0.0416812515,2
+noisy moons,artificial neural networks,holdout,minmax,0.0137824134999959,2
+noisy moons,artificial neural networks,holdout,unnormalized,0.00896193300000895,2
+noisy moons,artificial neural networks,holdout,zscore,0.00661468200000565,2
+noisy moons,artificial neural networks,kfold,minmax,0.16229608950001756,3
+noisy moons,artificial neural networks,kfold,unnormalized,0.0880702559999946,3
+noisy moons,artificial neural networks,kfold,zscore,0.07287580300000225,3
+noisy moons,artificial neural networks,random subsampling,minmax,0.14028055099998937,3
+noisy moons,artificial neural networks,random subsampling,unnormalized,0.08113217299998604,3
+noisy moons,artificial neural networks,random subsampling,zscore,0.0676899399999939,3
+noisy moons,decision tree,holdout,minmax,0.0015349625000027,1
+noisy moons,decision tree,holdout,unnormalized,0.00138151200000885,1
+noisy moons,decision tree,holdout,zscore,0.0016190935000111,1
+noisy moons,decision tree,kfold,minmax,0.013227791500000249,2
+noisy moons,decision tree,kfold,unnormalized,0.011693169999986701,2
+noisy moons,decision tree,kfold,zscore,0.0140367555000011,2
+noisy moons,decision tree,leave-one-out,minmax,1.3542262594999954,4
+noisy moons,decision tree,leave-one-out,unnormalized,1.1990170754999951,4
+noisy moons,decision tree,leave-one-out,zscore,1.4298597030000053,4
+noisy moons,decision tree,random subsampling,minmax,0.0141450229999975,2
+noisy moons,decision tree,random subsampling,unnormalized,0.013214957500011299,2
+noisy moons,decision tree,random subsampling,zscore,0.0152930845000156,2
+noisy moons,k-nearest-neighbor,holdout,minmax,0.0275087134999978,2
+noisy moons,k-nearest-neighbor,holdout,unnormalized,0.02524057549999265,2
+noisy moons,k-nearest-neighbor,holdout,zscore,0.02959131699999765,2
+noisy moons,k-nearest-neighbor,kfold,minmax,0.2821498954999839,3
+noisy moons,k-nearest-neighbor,kfold,unnormalized,0.25725373500000615,3
+noisy moons,k-nearest-neighbor,kfold,zscore,0.2969153624999876,3
+noisy moons,k-nearest-neighbor,leave-one-out,minmax,1.293749184500001,4
+noisy moons,k-nearest-neighbor,leave-one-out,unnormalized,1.1514575504999982,4
+noisy moons,k-nearest-neighbor,leave-one-out,zscore,1.3773665714999765,4
+noisy moons,k-nearest-neighbor,random subsampling,minmax,0.2753541014999996,3
+noisy moons,k-nearest-neighbor,random subsampling,unnormalized,0.2548140304999862,3
+noisy moons,k-nearest-neighbor,random subsampling,zscore,0.28943785150001133,3
+noisy moons,naive bayes,holdout,minmax,0.0011821785000022999,1
+noisy moons,naive bayes,holdout,unnormalized,0.00105349550000255,1
+noisy moons,naive bayes,holdout,zscore,0.0012457985000082499,1
+noisy moons,naive bayes,kfold,minmax,0.00878518800000445,2
+noisy moons,naive bayes,kfold,unnormalized,0.00738710100000615,2
+noisy moons,naive bayes,kfold,zscore,0.00943029550001025,2
+noisy moons,naive bayes,leave-one-out,minmax,0.8352766799999927,4
+noisy moons,naive bayes,leave-one-out,unnormalized,0.6952776465000028,4
+noisy moons,naive bayes,leave-one-out,zscore,0.9156644814999878,4
+noisy moons,naive bayes,random subsampling,minmax,0.0108662045000045,2
+noisy moons,naive bayes,random subsampling,unnormalized,0.00987400099999995,2
+noisy moons,naive bayes,random subsampling,zscore,0.01156542299999325,2
+noisy moons,support vector machine,holdout,minmax,0.00200331999999995,1
+noisy moons,support vector machine,holdout,unnormalized,0.00167483250000085,1
+noisy moons,support vector machine,holdout,zscore,0.0020179219999931003,1
+noisy moons,support vector machine,kfold,minmax,0.017407075999997752,2
+noisy moons,support vector machine,kfold,unnormalized,0.01529598850000005,2
+noisy moons,support vector machine,kfold,zscore,0.01818496750000515,2
+noisy moons,support vector machine,random subsampling,minmax,0.0182782724999981,2
+noisy moons,support vector machine,random subsampling,unnormalized,0.015423425500003349,2
+noisy moons,support vector machine,random subsampling,zscore,0.01851449650000345,2
+varied,artificial neural networks,holdout,minmax,0.010999504500034549,2
+varied,artificial neural networks,holdout,unnormalized,0.00935573350000135,2
+varied,artificial neural networks,holdout,zscore,0.0111074360000031,2
+varied,artificial neural networks,kfold,minmax,0.1248409315000174,3
+varied,artificial neural networks,kfold,unnormalized,0.11216178250001005,3
+varied,artificial neural networks,kfold,zscore,0.11279804250000319,3
+varied,artificial neural networks,random subsampling,minmax,0.1087119875000155,3
+varied,artificial neural networks,random subsampling,unnormalized,0.1015352480000046,3
+varied,artificial neural networks,random subsampling,zscore,0.108275438000021,3
+varied,decision tree,holdout,minmax,0.0013542019999874,1
+varied,decision tree,holdout,unnormalized,0.00121548850000855,1
+varied,decision tree,holdout,zscore,0.0014236405000075999,1
+varied,decision tree,kfold,minmax,0.0116588785000146,2
+varied,decision tree,kfold,unnormalized,0.010346570000024199,2
+varied,decision tree,kfold,zscore,0.01190069099999385,2
+varied,decision tree,leave-one-out,minmax,0.5505567939999878,4
+varied,decision tree,leave-one-out,unnormalized,0.4953749825000102,4
+varied,decision tree,leave-one-out,zscore,0.6458900699999788,4
+varied,decision tree,random subsampling,minmax,0.0127026984999929,2
+varied,decision tree,random subsampling,unnormalized,0.011012824000005101,2
+varied,decision tree,random subsampling,zscore,0.013106264000015199,2
+varied,k-nearest-neighbor,holdout,minmax,0.0267203705000156,2
+varied,k-nearest-neighbor,holdout,unnormalized,0.02503770650000085,2
+varied,k-nearest-neighbor,holdout,zscore,0.02822057600002375,2
+varied,k-nearest-neighbor,kfold,minmax,0.2719940059999999,4
+varied,k-nearest-neighbor,kfold,unnormalized,0.2549230695000233,4
+varied,k-nearest-neighbor,kfold,zscore,0.27967289400001505,4
+varied,k-nearest-neighbor,leave-one-out,minmax,0.6848052029999963,4
+varied,k-nearest-neighbor,leave-one-out,unnormalized,0.6090677219999918,4
+varied,k-nearest-neighbor,leave-one-out,zscore,0.7262919785000008,4
+varied,k-nearest-neighbor,random subsampling,minmax,0.261080665999998,4
+varied,k-nearest-neighbor,random subsampling,unnormalized,0.2520745915000191,4
+varied,k-nearest-neighbor,random subsampling,zscore,0.29192067100001395,4
+varied,naive bayes,holdout,minmax,0.0011351070000102498,1
+varied,naive bayes,holdout,unnormalized,0.00103753650000725,1
+varied,naive bayes,holdout,zscore,0.0011941109999895,1
+varied,naive bayes,kfold,minmax,0.00858827749999585,2
+varied,naive bayes,kfold,unnormalized,0.0073537149999935505,2
+varied,naive bayes,kfold,zscore,0.0092573860000015,2
+varied,naive bayes,leave-one-out,minmax,0.3842735810000022,4
+varied,naive bayes,leave-one-out,unnormalized,0.3242514170000277,4
+varied,naive bayes,leave-one-out,zscore,0.4262016925000012,4
+varied,naive bayes,random subsampling,minmax,0.010360085500025151,2
+varied,naive bayes,random subsampling,unnormalized,0.009399374499992001,2
+varied,naive bayes,random subsampling,zscore,0.01101299399999785,2
+varied,support vector machine,holdout,minmax,0.00175138250000365,1
+varied,support vector machine,holdout,unnormalized,0.00165242350001895,1
+varied,support vector machine,holdout,zscore,0.0018365745000039,1
+varied,support vector machine,kfold,minmax,0.016877501500005047,2
+varied,support vector machine,kfold,unnormalized,0.01500902300000455,2
+varied,support vector machine,kfold,zscore,0.01730592900000255,2
+varied,support vector machine,random subsampling,minmax,0.01764353050000975,2
+varied,support vector machine,random subsampling,unnormalized,0.01514606949999115,2
+varied,support vector machine,random subsampling,zscore,0.0179722579999861,2
