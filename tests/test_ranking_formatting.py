@@ -5,9 +5,7 @@ from ml_comparison.classifiers import ClassificationResult
 from ml_comparison.ranking_formatting import (
     display_combinations_heading,
     combination_headings,
-    get_results_with_same_scores,
     format_percent,
-    get_decimal_places,
     rank_results,
     get_table_headers,
     format_results,
@@ -159,31 +157,6 @@ def test_display_combinations_heading_only():
     assert heading == combination_headings["only"]
 
 
-def test_get_results_with_same_scores():
-    results = get_results_with_same_scores(results_recurring_scores)
-    expected_results = {
-        94.12: [
-            results_recurring_scores[1],
-            results_recurring_scores[2],
-            results_recurring_scores[3],
-        ]
-    }
-    assert results == expected_results
-
-
-def test_get_decimal_places():
-    decimal_places = get_decimal_places(
-        result=results_recurring_scores[2],
-        tied_results=[
-            results_recurring_scores[1],
-            results_recurring_scores[2],
-            results_recurring_scores[3],
-        ],
-        decimals=3,
-    )
-    assert decimal_places == 4
-
-
 def test_rank_results_with_unique_scores():
     ranked_results = rank_results(results_unique_scores)
     assert ranked_results == [
@@ -291,7 +264,7 @@ def test_format_results():
             normalization_method="Unnormalized",
             formatted_score="94.12%",
             cost_tier=1,
-            formatted_runtime="0.2715",
+            formatted_runtime="0.272",
             ranking=2,
         ),
         FormattedResult(
@@ -301,7 +274,7 @@ def test_format_results():
             normalization_method="Zscore",
             formatted_score="94.12%",
             cost_tier=2,
-            formatted_runtime="0.2718",
+            formatted_runtime="0.272",
             ranking=2,
         ),
     ]

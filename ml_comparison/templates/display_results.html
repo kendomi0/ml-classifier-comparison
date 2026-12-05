@@ -13,7 +13,7 @@
 
 {% set qnas = {
     'ranking-qna': {
-        'What breaks a tie when accuracies are the same?': 'Runtime is the tiebreaker. It is rounded to 3 decimals by default, with more being added to the display when needed to indicate which result is the tiebreaker.'
+        'How are results with tied accuracies ranked?': 'Ties are ranked firstly by cost tier and secondly by unrounded runtime. Runtimes are rounded to 3 decimals in the table.'
     },
     'runtime-qna': {
         'How is runtime calculated?': 'Runtime measures the CPU time of the processes.'
