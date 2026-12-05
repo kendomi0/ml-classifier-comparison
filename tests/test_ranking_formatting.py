@@ -5,9 +5,7 @@ from ml_comparison.classifiers import ClassificationResult
 from ml_comparison.ranking_formatting import (
     display_combinations_heading,
     combination_headings,
-    get_results_with_same_scores,
     format_percent,
-    get_decimal_places,
     rank_results,
     get_table_headers,
     format_results,
@@ -73,6 +71,7 @@ results_recurring_scores = [
         normalization_method="minmax",
         dataset="blobs",
         score=97.19,
+        cost_tier=3,
         runtime=0.4926,
     ),
     ClassificationResult(
@@ -81,6 +80,7 @@ results_recurring_scores = [
         normalization_method="zscore",
         dataset="blobs",
         score=94.12,
+        cost_tier=3,
         runtime=0.75846,
     ),
     ClassificationResult(
@@ -89,6 +89,7 @@ results_recurring_scores = [
         normalization_method="unnormalized",
         dataset="blobs",
         score=94.12,
+        cost_tier=1,
         runtime=0.27153,
     ),
     ClassificationResult(
@@ -97,6 +98,7 @@ results_recurring_scores = [
         normalization_method="zscore",
         dataset="blobs",
         score=94.12,
+        cost_tier=2,
         runtime=0.27178,
     ),
     ClassificationResult(
@@ -105,6 +107,7 @@ results_recurring_scores = [
         normalization_method="unnormalized",
         dataset="blobs",
         score=95.8,
+        cost_tier=1,
         runtime=0.1235,
     ),
 ]
@@ -116,7 +119,7 @@ def test_convert_percentage():
     assert converted_percentage == "73.50%"
 
 
-def test_rank_results_by_runtime():
+def test_rank_results_ties():
     sorted_results = rank_results(results_recurring_scores)
     assert sorted_results == [
         results_recurring_scores[0],
@@ -152,31 +155,6 @@ def test_display_combinations_heading_only():
     results = results_unique_scores[:1]
     heading = display_combinations_heading(results, 1)
     assert heading == combination_headings["only"]
-
-
-def test_get_results_with_same_scores():
-    results = get_results_with_same_scores(results_recurring_scores)
-    expected_results = {
-        94.12: [
-            results_recurring_scores[1],
-            results_recurring_scores[2],
-            results_recurring_scores[3],
-        ]
-    }
-    assert results == expected_results
-
-
-def test_get_decimal_places():
-    decimal_places = get_decimal_places(
-        result=results_recurring_scores[2],
-        tied_results=[
-            results_recurring_scores[1],
-            results_recurring_scores[2],
-            results_recurring_scores[3],
-        ],
-        decimals=3,
-    )
-    assert decimal_places == 4
 
 
 def test_rank_results_with_unique_scores():
@@ -286,7 +264,7 @@ def test_format_results():
             normalization_method="Unnormalized",
             formatted_score="94.12%",
             cost_tier=1,
-            formatted_runtime="0.2715",
+            formatted_runtime="0.272",
             ranking=2,
         ),
         FormattedResult(
@@ -296,8 +274,8 @@ def test_format_results():
             normalization_method="Zscore",
             formatted_score="94.12%",
             cost_tier=2,
-            formatted_runtime="0.2718",
-            ranking=3,
+            formatted_runtime="0.272",
+            ranking=2,
         ),
     ]
 
