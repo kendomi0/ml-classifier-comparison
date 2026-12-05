@@ -13,7 +13,7 @@
 
 {% set qnas = {
     'ranking-qna': {
-        'How are results with tied accuracies ranked?': 'Ties are ranked firstly by cost tier and secondly by unrounded runtime. Runtimes are rounded to 3 decimals in the table.'
+        'How are results ranked?': 'Results are ranked by accuracy in descending order. Results with the same accuracy share the same ranking. Tied results are ordered by cost tier, then by unrounded runtime, both in ascending order. Runtimes shown in the table are rounded to 3 decimals.'
     },
     'runtime-qna': {
         'How is runtime calculated?': 'Runtime measures the CPU time of the processes.'
