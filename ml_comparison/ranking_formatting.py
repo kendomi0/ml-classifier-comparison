@@ -35,7 +35,9 @@ def get_given_results(results, number_of_combinations):
 
 
 def rank_results(results):
-    ranked_results = sorted(results, key=lambda result: (-result.score, result.cost_tier, result.runtime))
+    ranked_results = sorted(
+        results, key=lambda result: (-result.score, result.cost_tier, result.runtime)
+    )
     return ranked_results
 
 
