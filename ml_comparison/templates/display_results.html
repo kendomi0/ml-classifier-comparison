@@ -13,7 +13,7 @@
 
 {% set qnas = {
     'ranking-qna': {
-        'How are results ranked?': 'Results are ranked by accuracy in descending order. Results with the same accuracy share the same ranking. Tied results are ordered by cost tier, then by unrounded runtime, both in ascending order. Runtimes shown in the table are rounded to 3 decimals.'
+        'How are results ranked?': 'Results are ranked by accuracy in descending order. Results with the same accuracy share the same ranking. Tied results are ordered by cost tier, then by unrounded runtime, both in ascending order. Runtimes shown in the table are rounded to 3 decimals'
     },
     'runtime-qna': {
         'How is runtime calculated?': 'Runtime measures the CPU time of the processes.'
@@ -145,7 +145,17 @@
                                 {{ question }}
                             </div>
                         </div>
-                        <div class="collapse-content text-sm">{{ answer }}</div>
+                        <div class="collapse-content text-sm">
+                            {% if element_id == 'ranking-qna' %}
+                                {% for sentence in answer.split(". ") %}
+                                <ul class="list-disc pl-6.5">
+                                    <li>{{ sentence }}.</li>
+                                </ul>
+                                {% endfor %}
+                            {% else %}
+                                {{ answer }}
+                            {% endif %}
+                        </div>
                     </div>
                     {% endfor %}
                 {% endif %}
