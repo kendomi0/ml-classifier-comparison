@@ -73,6 +73,7 @@ results_recurring_scores = [
         normalization_method="minmax",
         dataset="blobs",
         score=97.19,
+        cost_tier=3,
         runtime=0.4926,
     ),
     ClassificationResult(
@@ -81,6 +82,7 @@ results_recurring_scores = [
         normalization_method="zscore",
         dataset="blobs",
         score=94.12,
+        cost_tier=3,
         runtime=0.75846,
     ),
     ClassificationResult(
@@ -89,6 +91,7 @@ results_recurring_scores = [
         normalization_method="unnormalized",
         dataset="blobs",
         score=94.12,
+        cost_tier=1,
         runtime=0.27153,
     ),
     ClassificationResult(
@@ -97,6 +100,7 @@ results_recurring_scores = [
         normalization_method="zscore",
         dataset="blobs",
         score=94.12,
+        cost_tier=2,
         runtime=0.27178,
     ),
     ClassificationResult(
@@ -105,6 +109,7 @@ results_recurring_scores = [
         normalization_method="unnormalized",
         dataset="blobs",
         score=95.8,
+        cost_tier=1,
         runtime=0.1235,
     ),
 ]
@@ -116,7 +121,7 @@ def test_convert_percentage():
     assert converted_percentage == "73.50%"
 
 
-def test_rank_results_by_runtime():
+def test_rank_results_ties():
     sorted_results = rank_results(results_recurring_scores)
     assert sorted_results == [
         results_recurring_scores[0],
@@ -297,7 +302,7 @@ def test_format_results():
             formatted_score="94.12%",
             cost_tier=2,
             formatted_runtime="0.2718",
-            ranking=3,
+            ranking=2,
         ),
     ]
 
