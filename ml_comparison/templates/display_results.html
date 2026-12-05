@@ -103,9 +103,9 @@
                         </thead>
                         <tbody>
                             {% for combo in combinations %}
-                            <tr class="duration-120 ease-in {{ 'bg-winning-combination-bg text-winning-combination-text font-medium pointer-events-none' if combo.ranking == 1 and number_of_combinations > 1 }} hover:bg-accent-1">
+                            <tr class="duration-120 ease-in hover:bg-accent-1">
                                 {% if number_of_combinations > 1 %}
-                                <td>{{ combo.ranking }}</td>
+                                <td class="{{ 'font-bold text-accent-main' if combo.ranking == 1 }}">{{ combo.ranking }}</td>
                                 {% endif %}
 
                                 {% if number_of_combinations == 1 %}
