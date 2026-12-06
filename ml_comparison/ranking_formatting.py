@@ -35,7 +35,9 @@ def get_given_results(results, number_of_combinations):
 
 
 def rank_results(results):
-    ranked_results = sorted(results, key=lambda result: (-result.score, result.runtime))
+    ranked_results = sorted(
+        results, key=lambda result: (-result.score, result.cost_tier, result.runtime)
+    )
     return ranked_results
 
 
@@ -62,26 +64,10 @@ def display_combinations_heading(results, number_of_combos):
     return heading
 
 
-def get_results_with_same_scores(results):
+def get_unduplicated_scores(results):
     scores = [result.score for result in results]
-    duplicated_scores = [score for score in scores if scores.count(score) > 1]
-    duplicated_scores = set(duplicated_scores)
-    results_with_same_scores = {}
-    for result in results:
-        if result.score in duplicated_scores:
-            results_with_same_scores.setdefault(result.score, []).append(result)
-    return results_with_same_scores
-
-
-def get_decimal_places(result: ClassificationResult, tied_results: list, decimals: int):
-    result_runtime = result.runtime
-    if result_runtime is None:
-        return decimals
-    runtimes = [round(tied_result.runtime, decimals) for tied_result in tied_results]
-    while runtimes.count(round(result_runtime, decimals)) > 1 and decimals < 10:
-        decimals += 1
-        runtimes = [round(result.runtime, decimals) for result in tied_results]
-    return decimals
+    unduplicated_scores = list(set(scores))
+    return sorted(unduplicated_scores, reverse=True)
 
 
 def get_table_headers(number_of_combinations, show_classifier, show_normalization):
@@ -123,17 +109,11 @@ def show_method_as_table_header(
 
 
 def format_results(results: list[ClassificationResult], number_of_combinations):
+    decimal_places = 3
     results = get_given_ranked_results(results, number_of_combinations)
+    scores = get_unduplicated_scores(results)
     formatted_results = []
-    results_with_duplicate_scores = get_results_with_same_scores(results)
-    for index, result in enumerate(results):
-        decimal_places = 3
-        if result.score in results_with_duplicate_scores:
-            decimal_places = get_decimal_places(
-                result=result,
-                tied_results=results_with_duplicate_scores[result.score],
-                decimals=decimal_places,
-            )
+    for result in results:
         formatted_result = FormattedResult(
             dataset=result.dataset.title(),
             evaluation_method=result.evaluation_method.title(),
@@ -142,7 +122,7 @@ def format_results(results: list[ClassificationResult], number_of_combinations):
             formatted_score=format_percent(result.score),
             cost_tier=get_cost_tier(result),  # type: ignore
             formatted_runtime=f"{result.runtime:.{decimal_places}f}",
-            ranking=index + 1,
+            ranking=scores.index(result.score) + 1,
         )
         formatted_results.append(formatted_result)
     return formatted_results
