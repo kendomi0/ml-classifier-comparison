@@ -29,6 +29,12 @@
     "@parcel/watcher@2.5.1": true
   },
   "devDependencies": {
+    "@tailwindcss/typography": "^0.5.20",
     "daisyui": "^5.8.2"
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    }
   }
 }
