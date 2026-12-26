@@ -134,3 +134,10 @@ def display_results():
         table_headers=table_headers,
         WEBSITE_NAME=WEBSITE_NAME,
     )
+
+@app.route("/docs")
+def show_docs():
+    return render_template(
+        "docs.html",
+        WEBSITE_NAME=WEBSITE_NAME
+    )
