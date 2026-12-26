@@ -1,3 +1,7 @@
+{% set docs_pages = {
+    "app evolution": "",
+} %}
+
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -7,19 +11,21 @@
     </head>
 <body>
     <site-header></site-header>
-    <main class="flex flex-1">
-    <aside class="hidden py-4 md:block">
-        <div class="sticky top-21 flex flex-col gap-2 pl-2">
-            <p class="px-3 py-1 font-semibold">
-                Documentation
-            </p>
-            <a href="" class="px-3 py-1 font-normal opacity-90 hover:text-accent-main">
-                App Evolution
-            </a>
-        </div>
-    </aside>
-        <div class="mx-auto py-8 w-5/6 sm:w-fit">
-                {% block content %}{% endblock %}
+    <main class="flex flex-col lg:flex-row flex-1">
+        <aside class="hidden py-4 lg:block">
+            <div class="sticky top-21 flex flex-col gap-2 pl-2">
+                <p class="px-3 py-1 font-semibold">
+                    Documentation
+                </p>
+                {% for page in docs_pages %}
+                <a href="" class="px-3 capitalize py-1 font-normal opacity-90 hover:text-accent-main">
+                    {{ page }}
+                </a>
+                {% endfor %}
+            </div>
+        </aside>
+        <div class="mx-auto py-8 w-5/6 lg:w-fit">
+            {% block content %}{% endblock %}
         </div>
     </main>
     <script src="{{ url_for('static', filename='./header.js') }}"></script>
