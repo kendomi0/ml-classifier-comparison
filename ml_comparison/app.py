@@ -138,6 +138,6 @@ def display_results():
 @app.route("/docs")
 def show_docs():
     return render_template(
-        "docs.html",
+        "app_evolution.html",
         WEBSITE_NAME=WEBSITE_NAME
     )

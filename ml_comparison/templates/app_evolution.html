@@ -1,0 +1,67 @@
+{% extends 'docs.html' %}
+
+{% block content %}
+<article class="prose max-w-[100ch]">
+    <h1 class="font-semibold">App Evolution</h1>
+    <p>
+        This comparison tool began as a capstone project and evolved into a full-stack app. It originally was a collection of files grouped by evaluation method. Each file had to be ran manually, and there was no user input functionality or ranking. 
+    </p>
+    <h2 class="font-semibold">User input functionality in terminal + ranking added</h2>
+    <p>The app was refactored to minimize repetition of functions and allow user input.</p>
+    <img src="{{ url_for('static', filename='images/screenshots/user_selection.png') }}" alt="User input in terminal">
+    <h2 class="font-semibold">First styled frontend version</h2>
+    <div class="carousel w-full">
+        <div id="item1" class="carousel-item w-full">
+            <img
+            alt="Frontend version 1 start page"
+            src="{{ url_for('static', filename='images/screenshots/frontendv1_1.png') }}"
+            class="w-full" />
+        </div>
+        <div id="item2" class="carousel-item w-full">
+            <img
+            alt="Frontend version 1 dataset selection"
+            src="{{ url_for('static', filename='images/screenshots/frontendv1_2.png') }}"
+            class="w-full" />
+        </div>
+        <div id="item3" class="carousel-item w-full">
+            <img
+            alt="Frontend version 1 evaluation method selection"
+            src="{{ url_for('static', filename='images/screenshots/frontendv1_3.png') }}"
+            class="w-full" />
+        </div>
+        <div id="item4" class="carousel-item w-full">
+            <img
+            alt="Frontend version 1 classifier selection"
+            src="{{ url_for('static', filename='images/screenshots/frontendv1_4.png') }}"
+            class="w-full" />
+        </div>
+        <div id="item5" class="carousel-item w-full">
+            <img
+            alt="Frontend version 1 normalization method selection"
+            src="{{ url_for('static', filename='images/screenshots/frontendv1_5.png') }}"
+            class="w-full" />
+        </div>
+        <div id="item6" class="carousel-item w-full">
+            <img
+            alt="Frontend version 1 number of combinations selection"
+            src="{{ url_for('static', filename='images/screenshots/frontendv1_6.png') }}"
+            class="w-full" />
+        </div>
+        <div id="item7" class="carousel-item w-full">
+            <img
+            alt="Frontend version 1 ranking"
+            src="{{ url_for('static', filename='images/screenshots/frontendv1_7.png') }}"
+            class="w-full" />
+        </div>
+    </div>
+    <div class="flex w-full justify-center gap-2">
+        <a href="#item1" class="btn btn-xs">1</a>
+        <a href="#item2" class="btn btn-xs">2</a>
+        <a href="#item3" class="btn btn-xs">3</a>
+        <a href="#item4" class="btn btn-xs">4</a>
+        <a href="#item5" class="btn btn-xs">5</a>
+        <a href="#item6" class="btn btn-xs">6</a>
+        <a href="#item7" class="btn btn-xs">7</a>
+    </div>
+</article>
+{% endblock %}
