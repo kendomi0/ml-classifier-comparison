@@ -34,7 +34,7 @@ class SiteHeader extends HTMLElement {
           </label>
         </div>
 
-        <a class="btn btn-ghost btn-lg btn-square" aria-label="Documentation" href="/docs">
+        <a class="btn btn-ghost btn-lg btn-square hover:bg-base-300 border-0 rounded-md" aria-label="Documentation" href="/docs">
           <svg class="text-accent-main" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 24 24">
             <path d="M0 0h24v24H0z" fill="none" />
             <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2M7 7h10M7 12h10M7 17h6" />
