@@ -2,4 +2,29 @@
 {% set current_page = "computational cost tiers" %}
 
 {% block content %}
+<p>All available combinations have been sorted into computational cost tiers, from lowest
+    <span class="text-tier-1-text dark:text-tier-1-bg font-semibold">(Tier 1)</span>
+    to highest
+    <span class="text-tier-4-text dark:text-tier-4-bg font-semibold">(Tier 4)</span>, using CPU runtime.</p>
+<p>Each combination was run 10 times to get the median runtime. Then, KMeans was used to create clusters of the median runtimes.</p>
+<p>The number of clusters was chosen based on the silhouette scores and gaps returned by KMeans.</p>
+<h3 class="font-semibold">Silhouette scores:</h3>
+<h3 class="font-semibold">Gaps:</h3>
+<p>To compare combinations' tiers, view the list of combinations in each tier below.</p>
+
+<div class="flex flex-col gap-5">
+    {% for i in range(1,5) %}
+        <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out">
+            <input type="checkbox"/>
+            <div class="collapse-title font-semibold">
+                <div class="flex gap-2">
+                    Tier {{ i }}
+                </div>
+            </div>
+            <div class="collapse-content text-sm">
+                test
+            </div>
+        </div>
+    {% endfor %}
+</div>
 {% endblock %}
