@@ -35,7 +35,7 @@
             <label for="my-drawer-1" class="drawer-overlay"></label>
                 <!-- axe-linter-disable-next-line list -->
                 <ol class="menu bg-base-200 min-h-full w-80 mt-15 p-4">
-                    <li class="text-sm font-semibold opacity-80"><a>Documentation</a></li>
+                    <li class="text-sm text-base-content font-semibold opacity-80 menu-title">Documentation</li>
                     {% for page, path in docs_pages.items() %}
                     <li class="capitalize"><a href="{{ path }}">{{ page }}</a></li>
                     {% endfor %}
