@@ -8,10 +8,40 @@
         <title>Docs | {{ WEBSITE_NAME }}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="stylesheet" href="{{ url_for('static', filename='../static/output.css') }}">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css" />
     </head>
 <body>
     <site-header></site-header>
     <main class="flex flex-col lg:flex-row flex-1">
+        <div class="drawer lg:hidden">
+        <input id="my-drawer-1" type="checkbox" class="drawer-toggle" />
+        <div class="drawer-content">
+            <label for="my-drawer-1" class="drawer-button">
+                <div class="breadcrumbs mx-auto lg:hidden w-5/6 text-sm pt-8">
+                    <ol>
+                        <li>
+                            <div class="flex gap-2">
+                                <i class="iconoir-menu"></i>
+                                Documentation
+                            </div>
+                        </li>
+                        {% for page in docs_pages %}
+                        <li class="capitalize">{{ page }}</li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            </label>
+        </div>
+        <div class="drawer-side">
+            <label for="my-drawer-1" aria-label="close sidebar" class="drawer-overlay"></label>
+                <ol class="menu bg-base-200 min-h-full w-80 mt-15 p-4">
+                    <li class="text-sm font-semibold opacity-80"><a>Documentation</a></li>
+                    {% for page, path in docs_pages.items() %}
+                    <li class="capitalize"><a href="{{ path }}">{{ page }}</a></li>
+                    {% endfor %}
+                </ol>
+        </div>
+        </div>
         <aside class="hidden py-4 lg:block">
             <div class="sticky top-21 flex flex-col gap-2 pl-2">
                 <p class="px-3 py-1 font-semibold">
