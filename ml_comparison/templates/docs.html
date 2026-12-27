@@ -37,7 +37,7 @@
                 <ol class="menu bg-base-200 min-h-full w-80 mt-15 p-4">
                     <li class="text-sm text-base-content font-semibold opacity-80 menu-title">Documentation</li>
                     {% for page, path in docs_pages.items() %}
-                    <li class="capitalize"><a href="{{ path }}">{{ page }}</a></li>
+                    <li class="capitalize {{ 'text-accent-main font-semibold' if current_page == page }}"><a href="{{ path }}">{{ page }}</a></li>
                     {% endfor %}
                 </ol>
         </div>
