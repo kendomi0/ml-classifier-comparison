@@ -139,3 +139,7 @@ def display_results():
 @app.route("/docs")
 def show_docs():
     return render_template("/docs/app_evolution.html", WEBSITE_NAME=WEBSITE_NAME)
+
+@app.route("/docs/computational-cost-tiers")
+def show_computational_cost_tiers_docs():
+    return render_template("/docs/computational_cost_tiers.html", WEBSITE_NAME=WEBSITE_NAME)
