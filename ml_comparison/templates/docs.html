@@ -12,6 +12,7 @@
     </head>
 <body>
     <site-header></site-header>
+    <script src="{{ url_for('static', filename='./header.js') }}"></script>
     <main class="flex flex-col lg:flex-row flex-1">
         <div class="drawer lg:hidden">
         <input id="my-drawer-1" type="checkbox" class="drawer-toggle" />
@@ -58,6 +59,5 @@
             {% block content %}{% endblock %}
         </div>
     </main>
-    <script src="{{ url_for('static', filename='./header.js') }}"></script>
 </body>
 </html>
