@@ -1,5 +1,5 @@
 {% set docs_pages = {
-    "app evolution": "",
+    "app evolution": "/docs",
     "computational cost tiers": "/docs/computational-cost-tiers",
 } %}
 
@@ -48,8 +48,8 @@
                 <p class="px-3 py-1 text-[0.8rem] font-semibold text-zinc-500 dark:text-zinc-400">
                     Documentation
                 </p>
-                {% for page in docs_pages %}
-                <a href="" class="px-3 capitalize py-1 font-normal opacity-90 hover:text-accent-main {{ 'text-accent-main font-semibold' if current_page == page }}">
+                {% for page, path in docs_pages.items() %}
+                <a href="{{ path }}" class="px-3 capitalize py-1 font-normal opacity-90 hover:text-accent-main {{ 'text-accent-main font-semibold' if current_page == page }}">
                     {{ page }}
                 </a>
                 {% endfor %}
