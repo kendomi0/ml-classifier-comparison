@@ -46,11 +46,11 @@ Five datasets from sklearn:
 
 ## Dataset plots
 
-<img src="./assets/plots/noisy_circles_plot.png" width="500" height="360">
-<img src="./assets/plots/noisy_moons_plot.png" width="500" height="360">
-<img src="./assets/plots/blobs_plot.png" width="500" height="360">
-<img src="./assets/plots/anisotropic_plot.png" width="500" height="360">
-<img src="./assets/plots/varied_plot.png" width="500" height="360">
+<img src="./ml_comparison/static/images/plots/noisy_circles_plot_light.png" width="500" height="360">
+<img src="./ml_comparison/static/images/plots/noisy_moons_plot_light.png" width="500" height="360">
+<img src="./ml_comparison/static/images/plots/blobs_plot_light.png" width="500" height="360">
+<img src="./ml_comparison/static/images/plots/anisotropic_plot_light.png" width="500" height="360">
+<img src="./ml_comparison/static/images/plots/varied_plot_light.png" width="500" height="360">
 
 ## Future Additions
 - Stylize front end using Tailwind

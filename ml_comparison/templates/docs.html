@@ -1,0 +1,66 @@
+{% set docs_pages = {
+    "app evolution": "",
+} %}
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Docs | {{ WEBSITE_NAME }}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="{{ url_for('static', filename='../static/output.css') }}">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/iconoir-icons/iconoir@main/css/iconoir.css" />
+    </head>
+<body>
+    <site-header></site-header>
+    <script src="{{ url_for('static', filename='./header.js') }}"></script>
+    <main class="flex flex-col lg:flex-row flex-1">
+        <div class="drawer lg:hidden">
+        <input id="my-drawer-1" type="checkbox" class="drawer-toggle" aria-label="Toggle sidebar"/>
+        <div class="drawer-content">
+            <label for="my-drawer-1" class="drawer-button">
+                <div class="breadcrumbs mx-auto lg:hidden w-5/6 text-sm pt-8">
+                    <ol class="pl-0">
+                        <li>
+                            <div class="flex gap-2 text-zinc-500 dark:text-zinc-400">
+                                <i class="iconoir-menu"></i>
+                                Documentation
+                            </div>
+                        </li>
+                        <li class="capitalize font-semibold">{{ current_page }}</li>
+                    </ol>
+                </div>
+            </label>
+        </div>
+        <div class="drawer-side">
+            <label for="my-drawer-1" class="drawer-overlay"></label>
+                <!-- axe-linter-disable-next-line list -->
+                <ol class="menu bg-base-200 min-h-full w-80 mt-15 p-4">
+                    <li class="text-sm font-normal text-zinc-500 dark:text-zinc-400 menu-title">Documentation</li>
+                    {% for page, path in docs_pages.items() %}
+                    <li class="capitalize text-base {{ 'text-accent-main font-semibold' if current_page == page }}"><a href="{{ path }}">{{ page }}</a></li>
+                    {% endfor %}
+                </ol>
+        </div>
+        </div>
+        <aside class="hidden py-4 lg:block">
+            <div class="sticky top-21 flex flex-col gap-2 pl-2">
+                <p class="px-3 py-1 text-[0.8rem] font-semibold text-zinc-500 dark:text-zinc-400">
+                    Documentation
+                </p>
+                {% for page in docs_pages %}
+                <a href="" class="px-3 capitalize py-1 font-normal opacity-90 hover:text-accent-main {{ 'text-accent-main font-semibold' if current_page == page }}">
+                    {{ page }}
+                </a>
+                {% endfor %}
+            </div>
+        </aside>
+        <div class="mx-auto py-8 w-5/6 lg:w-fit">
+            <article class="prose max-w-[100ch]">
+                <p class="text-accent-main text-sm font-semibold">Documentation</p>
+                <h1 class="font-semibold capitalize">{{ current_page }}</h1>
+                {% block content %}{% endblock %}
+            </article>
+        </div>
+    </main>
+</body>
+</html>
