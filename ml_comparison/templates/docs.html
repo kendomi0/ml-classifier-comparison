@@ -48,7 +48,7 @@
                     Documentation
                 </p>
                 {% for page in docs_pages %}
-                <a href="" class="px-3 capitalize py-1 font-normal opacity-90 hover:text-accent-main">
+                <a href="" class="px-3 capitalize py-1 font-normal opacity-90 hover:text-accent-main {{ 'text-accent-main font-semibold' if current_page == page }}">
                     {{ page }}
                 </a>
                 {% endfor %}
