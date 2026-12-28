@@ -150,10 +150,34 @@ def show_computational_cost_tiers_docs():
         silhouette_dict[dataset] = silhouette_df[silhouette_df["dataset"] == dataset].drop(columns="dataset").rename(columns={"silhouette": "Score"}).copy().to_html(
             classes="table text-base",
             index=False)
+    
     with open("ml_comparison/cost_calculations/gaps.json", "r", encoding="utf-8") as file:
         gaps_dict = json.load(file)
+
+    costs_df = pd.read_csv("ml_comparison/cost_calculations/results_with_costs.csv")
+    costs_dict = {}
+    for i in range(1,5):
+        costs_dict[i] = costs_df[costs_df["cost_tier"] == i].drop(columns=["median_time", "cost_tier"]).rename(columns=lambda x: x.replace("_", " ")).copy()
+        for dataset in datasets_dict:
+            for classifier in classifier_map:
+                for evaluation_method in evaluation_methods:
+                    current = costs_dict[i]
+                    results_with_different_normalizations = current[(current["dataset"] == dataset) & (current["classifier"] == classifier) & (current["evaluation method"] == evaluation_method)].copy()
+                    if len(results_with_different_normalizations) == 3:
+                        costs_dict[i] = current.loc[~((current["dataset"] == dataset) & (current["classifier"] == classifier) & (current["evaluation method"] == evaluation_method))]
+                        costs_dict[i].loc[len(costs_dict[i])] = [dataset, classifier, evaluation_method, "All"]
+                    elif len(results_with_different_normalizations) > 1:
+                        normalizations = results_with_different_normalizations["normalization method"].tolist()
+                        costs_dict[i] = current.loc[~((current["dataset"] == dataset) & (current["classifier"] == classifier) & (current["evaluation method"] == evaluation_method))]
+                        costs_dict[i].loc[len(costs_dict[i])] = [dataset, classifier, evaluation_method, (", ").join(normalizations)]
+        costs_dict[i] = costs_dict[i].to_html(
+            classes="table mt-0 text-base capitalize",
+            index=False
+        )
+
     return render_template("/docs/computational_cost_tiers.html",
                            WEBSITE_NAME=WEBSITE_NAME,
                            silhouette_dict=silhouette_dict,
-                           gaps_dict=gaps_dict
+                           gaps_dict=gaps_dict,
+                           costs_dict=costs_dict
                            )
