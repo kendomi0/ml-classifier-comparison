@@ -16,11 +16,12 @@
     <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out">
         <input type="checkbox"/>
         <div class="collapse-title font-semibold">
-            <div class="flex gap-2 capitalize">
+            <div class="flex gap-2 capitalize text-accent-main">
                 {{ dataset }}
             </div>
         </div>
         <div class="collapse-content text-sm">
+            <p class="font-semibold text-base">Silhouette Scores: </p>
             {{ table | safe }}
             <p class="font-semibold text-base">First 10 Gaps: </p>
             <p class="text-base">{{ gaps_dict[dataset][:10] | join(", ") }}</p>

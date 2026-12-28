@@ -147,7 +147,7 @@ def show_computational_cost_tiers_docs():
     silhouette_df = pd.read_csv("ml_comparison/cost_calculations/silhouette_scores.csv")
     silhouette_dict = {}
     for dataset in datasets_dict:
-        silhouette_dict[dataset] = silhouette_df[silhouette_df["dataset"] == dataset].drop(columns="dataset").rename(columns={"silhouette": "Silhouette Score"}).copy().to_html(
+        silhouette_dict[dataset] = silhouette_df[silhouette_df["dataset"] == dataset].drop(columns="dataset").rename(columns={"silhouette": "Score"}).copy().to_html(
             classes="table text-base",
             index=False)
     with open("ml_comparison/cost_calculations/gaps.json", "r", encoding="utf-8") as file:
