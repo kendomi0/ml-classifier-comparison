@@ -17,6 +17,7 @@ from ml_comparison.ranking_formatting import (
     get_table_headers,
     show_method_as_table_header,
 )
+import pandas as pd
 
 app = Flask(__name__)
 
@@ -142,4 +143,12 @@ def show_docs():
 
 @app.route("/docs/computational-cost-tiers")
 def show_computational_cost_tiers_docs():
-    return render_template("/docs/computational_cost_tiers.html", WEBSITE_NAME=WEBSITE_NAME)
+    silhouette_df = pd.read_csv("ml_comparison/cost_calculations/silhouette_scores.csv")
+    silhouette_dict = {}
+    for dataset in datasets_dict:
+        silhouette_dict[dataset] = silhouette_df[silhouette_df["dataset"] == dataset].drop(columns="dataset").rename(columns={"silhouette": "Silhouette Score"}).copy().to_html(
+            classes="table text-base",
+            index=False)
+    return render_template("/docs/computational_cost_tiers.html",
+                           WEBSITE_NAME=WEBSITE_NAME,
+                           silhouette_dict=silhouette_dict)

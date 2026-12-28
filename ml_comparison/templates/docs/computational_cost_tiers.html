@@ -9,6 +9,23 @@
 <p>Each combination was run 10 times to get the median runtime. Then, KMeans was used to create clusters of the median runtimes.</p>
 <p>The number of clusters was chosen based on the silhouette scores and gaps returned by KMeans.</p>
 <h3 class="font-semibold">Silhouette scores:</h3>
+
+<div class="flex flex-col gap-5">
+    {% for dataset, table in silhouette_dict.items() %}
+    <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out">
+        <input type="checkbox"/>
+        <div class="collapse-title font-semibold">
+            <div class="flex gap-2 capitalize">
+                {{ dataset }}
+            </div>
+        </div>
+        <div class="collapse-content text-sm">
+            {{ table | safe }}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
 <h3 class="font-semibold">Gaps:</h3>
 <p>To compare combinations' tiers, view the list of combinations in each tier below.</p>
 
