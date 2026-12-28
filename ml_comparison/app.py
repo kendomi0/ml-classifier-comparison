@@ -17,6 +17,7 @@ from ml_comparison.ranking_formatting import (
     get_table_headers,
     show_method_as_table_header,
 )
+import json
 import pandas as pd
 
 app = Flask(__name__)
@@ -149,6 +150,10 @@ def show_computational_cost_tiers_docs():
         silhouette_dict[dataset] = silhouette_df[silhouette_df["dataset"] == dataset].drop(columns="dataset").rename(columns={"silhouette": "Silhouette Score"}).copy().to_html(
             classes="table text-base",
             index=False)
+    with open("ml_comparison/cost_calculations/gaps.json", "r", encoding="utf-8") as file:
+        gaps_dict = json.load(file)
     return render_template("/docs/computational_cost_tiers.html",
                            WEBSITE_NAME=WEBSITE_NAME,
-                           silhouette_dict=silhouette_dict)
+                           silhouette_dict=silhouette_dict,
+                           gaps_dict=gaps_dict
+                           )

@@ -8,7 +8,8 @@
     <span class="text-tier-4-text dark:text-tier-4-bg font-semibold">(Tier 4)</span>, using CPU runtime.</p>
 <p>Each combination was run 10 times to get the median runtime. Then, KMeans was used to create clusters of the median runtimes.</p>
 <p>The number of clusters was chosen based on the silhouette scores and gaps returned by KMeans.</p>
-<h3 class="font-semibold">Silhouette scores:</h3>
+
+<h3 class="font-semibold">Silhouette Scores and First 10 Gaps:</h3>
 
 <div class="flex flex-col gap-5">
     {% for dataset, table in silhouette_dict.items() %}
@@ -21,12 +22,12 @@
         </div>
         <div class="collapse-content text-sm">
             {{ table | safe }}
+            <p class="font-semibold text-base">First 10 Gaps: </p>
+            <p class="text-base">{{ gaps_dict[dataset][:10] | join(", ") }}</p>
         </div>
     </div>
     {% endfor %}
 </div>
-
-<h3 class="font-semibold">Gaps:</h3>
 <p>To compare combinations' tiers, view the list of combinations in each tier below.</p>
 
 <div class="flex flex-col gap-5">
