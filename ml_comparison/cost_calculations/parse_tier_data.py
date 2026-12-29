@@ -1,7 +1,5 @@
 import json
 import pandas as pd
-from ml_comparison.data import datasets_dict
-from ml_comparison.classifiers import normalization_methods
 
 TIER_FILES = {
     "tiers": "ml_comparison/cost_calculations/results_with_costs.csv",
@@ -9,26 +7,26 @@ TIER_FILES = {
     "gaps": "ml_comparison/cost_calculations/gaps.json"
 }
 
-def get_silhouettes_by_dataset():
-    silhouette_df = pd.read_csv(TIER_FILES["silhouettes"])
+def get_silhouettes_by_dataset(silhouettes_csv, datasets, classes):
+    silhouette_df = pd.read_csv(silhouettes_csv)
     silhouette_dict = {}
-    for dataset in datasets_dict:
+    for dataset in datasets:
         silhouette_dict[dataset] = silhouette_df[silhouette_df["dataset"] == dataset].drop(columns="dataset").rename(columns={"silhouette": "Score"}).copy().to_html(
-            classes="table text-base",
+            classes=classes,
             index=False)
     return silhouette_dict
 
 
-def get_gaps_by_dataset():
-    with open(TIER_FILES["gaps"], "r", encoding="utf-8") as file:
+def get_gaps_by_dataset(gaps_json):
+    with open(gaps_json, "r", encoding="utf-8") as file:
         gaps_dict = json.load(file)
     return gaps_dict
 
 
-def get_tiers_by_dataset():
-    costs_df = pd.read_csv(TIER_FILES["tiers"])
+def get_tiers_by_dataset(tiers_csv, datasets, norm_methods, classes):
+    costs_df = pd.read_csv(tiers_csv)
     costs_dict = {}
-    for dataset in datasets_dict:
+    for dataset in datasets:
         costs_dict[dataset] = []
         current = costs_df[costs_df["dataset"] == dataset].drop(columns=["median_time", "dataset"]).copy()
         groups = current.groupby(["classifier", "evaluation_method", "cost_tier"])["normalization_method"]
@@ -37,7 +35,7 @@ def get_tiers_by_dataset():
             count = (is_target).sum()
             if count > 1:
                 normalizations = "all"
-                if count < len(normalization_methods):
+                if count < len(norm_methods):
                     normalizations = current["normalization_method"].tolist()
                     normalizations = (", ").join(normalizations)
             else:
@@ -47,7 +45,7 @@ def get_tiers_by_dataset():
         converted_df = pd.DataFrame(costs_dict[dataset])
         converted_df = converted_df.sort_values('cost tier')
         costs_dict[dataset] = converted_df.to_html(
-            classes="table mt-0 text-base capitalize",
+            classes=classes,
             index=False
         )
     return costs_dict

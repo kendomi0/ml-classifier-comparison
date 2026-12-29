@@ -18,6 +18,7 @@ from ml_comparison.ranking_formatting import (
     show_method_as_table_header,
 )
 from ml_comparison.cost_calculations.parse_tier_data import (
+    TIER_FILES,
     get_gaps_by_dataset,
     get_silhouettes_by_dataset,
     get_tiers_by_dataset
@@ -152,7 +153,7 @@ def show_docs():
 def show_computational_cost_tiers_docs():
     return render_template("/docs/computational_cost_tiers.html",
         WEBSITE_NAME=WEBSITE_NAME,
-        silhouette_dict=get_silhouettes_by_dataset(),
-        gaps_dict=get_gaps_by_dataset(),
-        costs_dict=get_tiers_by_dataset()
+        silhouette_dict=get_silhouettes_by_dataset(TIER_FILES["silhouettes"], datasets_dict, "table text-base"),
+        gaps_dict=get_gaps_by_dataset(TIER_FILES["gaps"]),
+        costs_dict=get_tiers_by_dataset(TIER_FILES["tiers"], datasets_dict, normalization_methods, "table mt-0 text-base capitalize")
     )
