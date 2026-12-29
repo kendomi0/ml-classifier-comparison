@@ -156,23 +156,25 @@ def show_computational_cost_tiers_docs():
 
     costs_df = pd.read_csv("ml_comparison/cost_calculations/results_with_costs.csv")
     costs_dict = {}
-    for i in range(1,5):
-        costs_dict[i] = []
-        current = costs_df[costs_df["cost_tier"] == i].drop(columns=["median_time", "cost_tier"]).copy()
-        groups = current.groupby(["dataset", "classifier", "evaluation_method"])["normalization_method"]
-        for (dataset, classifier, evaluation_method), _ in groups:
-            count = ((current["dataset"] == dataset) & (current["classifier"] == classifier) & (current["evaluation_method"] == evaluation_method)).sum()
+    for dataset in datasets_dict:
+        costs_dict[dataset] = []
+        current = costs_df[costs_df["dataset"] == dataset].drop(columns=["median_time", "dataset"]).copy()
+        groups = current.groupby(["classifier", "evaluation_method", "cost_tier"])["normalization_method"]
+        for (classifier, evaluation_method, cost_tier), _ in groups:
+            is_target = (current["cost_tier"] == cost_tier) & (current["classifier"] == classifier) & (current["evaluation_method"] == evaluation_method)
+            count = (is_target).sum()
             if count > 1:
                 normalizations = "all"
                 if count < len(normalization_methods):
                     normalizations = current["normalization_method"].tolist()
                     normalizations = (", ").join(normalizations)
             else:
-                normalizations = current.loc[(current["dataset"] == dataset) & (current["classifier"] == classifier) & (current["evaluation method"] == evaluation_method), 'normalization_method'].iloc[0]
-            new_row = {'dataset': dataset, 'classifier': classifier, 'evaluation method': evaluation_method, 'normalization method': normalizations}
-            costs_dict[i].append(new_row)
-        converted_df = pd.DataFrame(costs_dict[i])
-        costs_dict[i] = converted_df.to_html(
+                normalizations = current.loc[is_target, 'normalization_method'].iloc[0]
+            new_row = {'classifier': classifier, 'evaluation method': evaluation_method, 'normalization method': normalizations, "cost tier": cost_tier}
+            costs_dict[dataset].append(new_row)
+        converted_df = pd.DataFrame(costs_dict[dataset])
+        converted_df = converted_df.sort_values('cost tier')
+        costs_dict[dataset] = converted_df.to_html(
             classes="table mt-0 text-base capitalize",
             index=False
         )
