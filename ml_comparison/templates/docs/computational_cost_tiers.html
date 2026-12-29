@@ -10,25 +10,35 @@
 <p>The number of clusters was chosen based on the silhouette scores and gaps returned by KMeans.</p>
 <p>Tiers are relative to each dataset.</p>
 
-<h3 class="font-semibold">Silhouette Scores and First 10 Gaps:</h3>
-
 <div class="flex flex-col gap-5">
-    {% for dataset, table in silhouette_dict.items() %}
     <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out">
         <input type="checkbox"/>
         <div class="collapse-title font-semibold">
-            <div class="flex gap-2 capitalize text-accent-main">
-                {{ dataset }}
+            <div class="flex gap-2 text-lg">
+                Silhouette Scores and 10 Largest Gaps
             </div>
         </div>
         <div class="collapse-content text-sm">
-            <p class="font-semibold text-base">Silhouette Scores: </p>
-            {{ table | safe }}
-            <p class="font-semibold text-base">First 10 Gaps: </p>
-            <p class="text-base">{{ gaps_dict[dataset][:10] | join(", ") }}</p>
+            <div class="flex flex-col gap-5">                
+            {% for dataset, table in silhouette_dict.items() %}
+            <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out">
+                <input type="checkbox"/>
+                <div class="collapse-title font-semibold">
+                    <div class="flex gap-2 capitalize">
+                        {{ dataset }}
+                    </div>
+                </div>
+                <div class="collapse-content text-sm">
+                    <p class="font-semibold text-base">Silhouette Scores: </p>
+                    {{ table | safe }}
+                    <p class="font-semibold text-base">First 10 Gaps: </p>
+                    <p class="text-base">{{ gaps_dict[dataset][:10] | join(", ") }}</p>
+                </div>
+            </div>
+            {% endfor %}
+            </div>
         </div>
     </div>
-    {% endfor %}
     <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out">
             <input type="checkbox"/>
             <div class="collapse-title font-semibold">
