@@ -2,13 +2,40 @@
 {% set current_page = "computational cost tiers" %}
 
 {% block content %}
-<p>All available combinations have been sorted into computational cost tiers, from lowest
+<p>
+    All available combinations have been sorted into computational cost tiers, from lowest
     <span class="text-tier-1-text dark:text-tier-1-bg font-semibold">(Tier 1)</span>
     to highest
-    <span class="text-tier-4-text dark:text-tier-4-bg font-semibold">(Tier 4)</span>, using CPU runtime.</p>
-<p>Each combination was run 10 times to get the median runtime. Then, KMeans was used to create clusters of the median runtimes.</p>
-<p>The number of clusters was chosen based on the silhouette scores and gaps returned by KMeans.</p>
-<p>Tiers are relative to each dataset.</p>
+    <span class="text-tier-4-text dark:text-tier-4-bg font-semibold">(Tier 4)</span>,
+    using <span class="font-bold">CPU runtime</span>.
+    </p>
+<p>
+    CPU runtime is the time the processor spends actively working on a task, which excludes time spent waiting. This differs from wall-clock time, which is the total time elapsed.
+</p>
+<p>
+    CPU runtime was chosen because of its observed consistency across environments. Wall-clock time was observed to differ greatly between the local development machine and the production environment (Render), while CPU time remained similar.
+</p>
+<p>
+    Runtime measurements were taken in Linux, because the timer resolution on Windows produces inaccurate times by recording them in steps of 15.625 ms. The number of <span class="font-bold">threads</span> (parallel streams of work) was limited to one to prevent inflated runtimes from CPU oversubscription, in which there are more active threads than CPU cores.
+</p>
+<p>
+    Each combination was run 10 times, and the median runtime was used to reduce the effect of outliers on the tier calculation. Then, for each dataset, <span class="font-bold">KMeans</span>, an algorithm that groups similar values into a chosen number of clusters, was used to cluster the median runtimes.
+</p>
+<p>
+    4 clusters were chosen for all datasets as a compromise based on <span class="font-bold">silhouette scores</span> and <span class="font-bold">gaps</span>. (The number of clusters is fixed at 4 to prevent it from shifting after future reruns.)
+</p>
+<p>
+    A <span class="font-bold">silhouette score</span> measures how well each value fits its own cluster compared with the nearest other cluster. It ranges from -1 to 1, and higher values indicate tighter and better-separated clusters.
+</p>
+<p>
+    <span class="font-bold">Gaps</span> are the differences between neighboring runtimes after sorting them on a logarithmic scale and are listed in descending order. A large gap implies a natural boundary between tiers. On a log scale, a gap reflects how many times slower one runtime is than the next, rather than how many seconds slower. A sharp drop between consecutive values in the list of gaps indicates the best-suited number of clusters: one more than the number of gaps above the drop.
+</p>
+<p>
+    4 clusters were better-suited than 3 on almost all datasets. While 5 sometimes scored best, on some datasets the 4th-largest gap was too close to the 5th-largest to justify a 5th cluster.
+</p>
+<p>
+    Tiers are <span class="font-bold">relative</span> to each dataset, so their runtime boundaries differ between datasets.
+</p>
 
 <div class="flex flex-col gap-5">
     <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out">
