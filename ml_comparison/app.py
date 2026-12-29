@@ -17,6 +17,11 @@ from ml_comparison.ranking_formatting import (
     get_table_headers,
     show_method_as_table_header,
 )
+from ml_comparison.cost_calculations.parse_tier_data import (
+    get_gaps_by_dataset,
+    get_silhouettes_by_dataset,
+    get_tiers_by_dataset
+)
 import json
 import pandas as pd
 
@@ -142,46 +147,12 @@ def display_results():
 def show_docs():
     return render_template("/docs/app_evolution.html", WEBSITE_NAME=WEBSITE_NAME)
 
+
 @app.route("/docs/computational-cost-tiers")
 def show_computational_cost_tiers_docs():
-    silhouette_df = pd.read_csv("ml_comparison/cost_calculations/silhouette_scores.csv")
-    silhouette_dict = {}
-    for dataset in datasets_dict:
-        silhouette_dict[dataset] = silhouette_df[silhouette_df["dataset"] == dataset].drop(columns="dataset").rename(columns={"silhouette": "Score"}).copy().to_html(
-            classes="table text-base",
-            index=False)
-    
-    with open("ml_comparison/cost_calculations/gaps.json", "r", encoding="utf-8") as file:
-        gaps_dict = json.load(file)
-
-    costs_df = pd.read_csv("ml_comparison/cost_calculations/results_with_costs.csv")
-    costs_dict = {}
-    for dataset in datasets_dict:
-        costs_dict[dataset] = []
-        current = costs_df[costs_df["dataset"] == dataset].drop(columns=["median_time", "dataset"]).copy()
-        groups = current.groupby(["classifier", "evaluation_method", "cost_tier"])["normalization_method"]
-        for (classifier, evaluation_method, cost_tier), _ in groups:
-            is_target = (current["cost_tier"] == cost_tier) & (current["classifier"] == classifier) & (current["evaluation_method"] == evaluation_method)
-            count = (is_target).sum()
-            if count > 1:
-                normalizations = "all"
-                if count < len(normalization_methods):
-                    normalizations = current["normalization_method"].tolist()
-                    normalizations = (", ").join(normalizations)
-            else:
-                normalizations = current.loc[is_target, 'normalization_method'].iloc[0]
-            new_row = {'classifier': classifier, 'evaluation method': evaluation_method, 'normalization method': normalizations, "cost tier": cost_tier}
-            costs_dict[dataset].append(new_row)
-        converted_df = pd.DataFrame(costs_dict[dataset])
-        converted_df = converted_df.sort_values('cost tier')
-        costs_dict[dataset] = converted_df.to_html(
-            classes="table mt-0 text-base capitalize",
-            index=False
-        )
-
     return render_template("/docs/computational_cost_tiers.html",
-                           WEBSITE_NAME=WEBSITE_NAME,
-                           silhouette_dict=silhouette_dict,
-                           gaps_dict=gaps_dict,
-                           costs_dict=costs_dict
-                           )
+        WEBSITE_NAME=WEBSITE_NAME,
+        silhouette_dict=get_silhouettes_by_dataset(),
+        gaps_dict=get_gaps_by_dataset(),
+        costs_dict=get_tiers_by_dataset()
+    )
