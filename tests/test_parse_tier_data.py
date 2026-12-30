@@ -9,7 +9,9 @@ from ml_comparison.cost_calculations.parse_tier_data import (
     get_group_normalization_methods,
     get_grouped_row,
     get_tier_rows_for_dataset,
-    is_given_group
+    is_given_group,
+    get_mins_maxes_by_tier,
+    MIN_MAX_COLUMNS
 )
 from ml_comparison.classifiers import normalization_methods
 
@@ -185,3 +187,50 @@ def test_get_tiers_by_dataset(sample_tiers_csv):
             index=False
         )
 
+
+@pytest.fixture(name="sample_mins_maxes_csv")
+def _sample_mins_maxes_csv(tmp_path):
+    file = tmp_path / "sample.csv"
+    file.write_text(textwrap.dedent(
+    """\
+    dataset,cost_tier,min_median,max_median
+    anisotropic,1,0.0009773810000126,0.0032266345000379996
+    anisotropic,2,0.006762874000003151,0.0110624040000004
+    blobs,1,0.00113579900002485,0.00161793699999175
+    blobs,2,0.004859314000015,0.015369083500019049
+    """
+    ))
+    return file
+
+
+def test_get_mins_maxes_by_tier(sample_mins_maxes_csv):
+    actual = get_mins_maxes_by_tier(
+        mins_maxes_csv=sample_mins_maxes_csv,
+        tiers=2,
+        classes=""
+    )
+
+    sample_mins_maxes_df = pd.read_csv(sample_mins_maxes_csv)
+    expected = {}
+    datasets = ["anisotropic", "blobs"]
+    expected_tier1 = {
+        "Dataset": datasets,
+        MIN_MAX_COLUMNS["min"]: [sample_mins_maxes_df.iloc[0,2], sample_mins_maxes_df.iloc[2,2]],
+        MIN_MAX_COLUMNS["max"]: [sample_mins_maxes_df.iloc[0,3], sample_mins_maxes_df.iloc[2,3]]
+    }
+    expected_tier2 = {
+        "Dataset": datasets,
+        MIN_MAX_COLUMNS["min"]: [sample_mins_maxes_df.iloc[1,2], sample_mins_maxes_df.iloc[3,2]],
+        MIN_MAX_COLUMNS["max"]: [sample_mins_maxes_df.iloc[1,3], sample_mins_maxes_df.iloc[3,3]]
+    }
+    expected[1] = pd.DataFrame(expected_tier1)
+    expected[2] = pd.DataFrame(expected_tier2)
+
+    assert actual[1] == expected[1].to_html(
+        classes="",
+        index=False
+    )
+    assert actual[2] == expected[2].to_html(
+        classes="",
+        index=False
+    )

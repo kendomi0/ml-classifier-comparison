@@ -1,10 +1,14 @@
 import json
 import pandas as pd
+from pathlib import Path
+
+TIERS = 4
 
 TIER_FILES = {
     "tiers": "ml_comparison/cost_calculations/results_with_costs.csv",
     "silhouettes": "ml_comparison/cost_calculations/silhouette_scores.csv",
-    "gaps": "ml_comparison/cost_calculations/gaps.json"
+    "gaps": "ml_comparison/cost_calculations/gaps.json",
+    "mins_maxes": "ml_comparison/cost_calculations/tier_mins_maxes.csv"
 }
 
 def get_silhouettes_by_dataset(silhouettes_csv, datasets, classes):
@@ -87,3 +91,23 @@ def get_tiers_by_dataset(tiers_csv, datasets, normalization_methods, classes):
             index=False
         )
     return costs_dict
+
+MIN_MAX_COLUMN_NAME = "Median (s)"
+
+MIN_MAX_COLUMNS = {
+    "min": f"Minimum {MIN_MAX_COLUMN_NAME}",
+    "max": F"Maximum {MIN_MAX_COLUMN_NAME}"
+}
+
+
+def get_mins_maxes_by_tier(mins_maxes_csv: str | Path, tiers: int, classes: str) -> dict:
+    mins_maxes_df = pd.read_csv(mins_maxes_csv)
+    mins_maxes_by_tier = {}
+    for i in range(1, tiers+1):
+        rows = mins_maxes_df[mins_maxes_df["cost_tier"] == i].drop(columns=["cost_tier"])
+        renamed_rows = rows.rename(columns={"dataset": "Dataset", "min_median": MIN_MAX_COLUMNS['min'], "max_median": MIN_MAX_COLUMNS['max']})
+        mins_maxes_by_tier[i] = renamed_rows.to_html(
+            classes=classes,
+            index=False
+        )
+    return mins_maxes_by_tier

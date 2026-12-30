@@ -91,6 +91,31 @@
                 </div>
             </div>
         </div>
+    <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out">
+        <input type="checkbox"/>
+        <div class="collapse-title font-semibold">
+            <div class="flex gap-2 text-lg text-capitalize">
+                Minimum and Maximum Median Runtimes by Tier
+            </div>
+        </div>
+        <div class="collapse-content text-sm">
+            <div class="flex flex-col gap-5">
+                    {% for tier, mins_maxes in mins_maxes_dict.items() %}
+                    <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out">
+                        <input type="checkbox"/>
+                        <div class="collapse-title font-semibold">
+                            <div class="flex gap-2 capitalize">
+                                Tier {{ tier }}
+                            </div>
+                        </div>
+                        <div class="collapse-content text-sm">
+                            {{ mins_maxes | safe }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
 </div>
 
 {% endblock %}

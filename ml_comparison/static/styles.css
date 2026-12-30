@@ -188,3 +188,9 @@
 }
 
 }
+
+@utility capitalize-cells {
+  & td {
+    text-transform: capitalize;
+  }
+}
