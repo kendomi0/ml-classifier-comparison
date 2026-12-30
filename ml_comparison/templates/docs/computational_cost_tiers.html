@@ -19,7 +19,7 @@
     Runtime measurements were taken in Linux, because the timer resolution on Windows produces inaccurate times by recording them in steps of 15.625 ms. The number of <span class="font-bold">threads</span> (parallel streams of work) was limited to one to prevent inflated runtimes from CPU oversubscription, in which there are more active threads than CPU cores.
 </p>
 <p>
-    Each combination was run 10 times, and the median runtime was used to reduce the effect of outliers on the tier calculation. Then, for each dataset, <span class="font-bold">KMeans</span>, an algorithm that groups similar values into a chosen number of clusters, was used to cluster the median runtimes.
+    Each combination was run 10 times, and the median runtime was used to reduce the effect of outliers on the tier calculation. The median runtimes were then transformed into logarithmic values to reduce skewness. Then, for each dataset, <span class="font-bold">KMeans</span>, an algorithm that groups similar values into a chosen number of clusters, was used to cluster the logarithmic median runtimes into tiers.
 </p>
 <p>
     4 clusters were chosen for all datasets as a compromise based on <span class="font-bold">silhouette scores</span> and <span class="font-bold">gaps</span>. (The number of clusters is fixed at 4 to prevent it from shifting after future reruns.)
