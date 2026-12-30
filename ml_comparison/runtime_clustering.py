@@ -54,10 +54,10 @@ def calculate_silhouette_scores(
     return k_scores
 
 
-def cluster_runtimes(reshaped_times):
+def cluster_runtimes(reshaped_log_times):
     km = KMeans(
         n_clusters=CLUSTER_NUMBER, n_init=N_INIT, random_state=RANDOM_STATE
-    ).fit(reshaped_times)
+    ).fit(reshaped_log_times)
     return km
 
 
@@ -77,15 +77,17 @@ def analyze_runtimes(df):
         sorted_gaps = calculate_gaps(log_times)
         gap_dict[dataset] = sorted_gaps
 
-        reshaped_times = log_times.reshape(-1, 1)
+        reshaped_log_times = log_times.reshape(-1, 1)
+        
         silhouettes = calculate_silhouette_scores(
-            reshaped_times,
+            reshaped_log_times,
             TESTED_K_VALUES,
         )
         for silhouette in silhouettes:
             silhouette["dataset"] = dataset
             silhouettes_list.append(silhouette)
-        km = cluster_runtimes(reshaped_times)
+        
+        km = cluster_runtimes(reshaped_log_times)
         labeled_clusters = label_clusters(km)
         df.loc[combinations.index, "cost_tier"] = labeled_clusters
     return df, silhouettes_list, gap_dict
