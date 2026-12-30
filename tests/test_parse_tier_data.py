@@ -31,53 +31,6 @@ def _sample_tiers_csv(tmp_path):
     return file
 
 
-def test_get_tiers_by_dataset(sample_tiers_csv):
-    tier_table = get_tiers_by_dataset(
-        tiers_csv=sample_tiers_csv,
-        datasets=test_datasets,
-        normalization_methods=normalization_methods,
-        classes=""
-    )
-
-    expected_anisotropic = {
-        "classifier": ["artificial neural networks"],
-        "evaluation method": ["holdout"],
-        "normalization method": ["minmax, unnormalized"],
-        "cost tier": [1]
-    }
-    expected_anisotropic_df = pd.DataFrame(expected_anisotropic)
-    expected_blobs = {
-        "classifier": ["artificial neural networks"],
-        "evaluation method": ["holdout"],
-        "normalization method": ["all"],
-        "cost tier": [2]
-    }
-    expected_blobs_df = pd.DataFrame(expected_blobs)
-
-    assert tier_table["anisotropic"] == expected_anisotropic_df.to_html(
-            classes="",
-            index=False
-        )
-    assert tier_table["blobs"] == expected_blobs_df.to_html(
-            classes="",
-            index=False
-        )
-
-
-def test_get_gaps_by_dataset(tmp_path):
-    sample_gaps = {
-        "anisotropic": [1.785, 0.81, 0.76],
-        "blobs": [1.297, 1.1, 0.903]
-    }
-    file = tmp_path / "config.json"
-    file.write_text(json.dumps(sample_gaps), encoding="utf-8")
-    gaps = get_gaps_by_dataset(
-        gaps_json=file
-    )
-    assert gaps["anisotropic"] == sample_gaps["anisotropic"]
-    assert gaps["blobs"] == sample_gaps["blobs"]
-
-
 def test_get_silhouettes_by_dataset(tmp_path):
     file = tmp_path / "sample.csv"
     file.write_text(textwrap.dedent(
@@ -118,6 +71,20 @@ def test_get_silhouettes_by_dataset(tmp_path):
         classes="",
         index=False
     )
+
+def test_get_gaps_by_dataset(tmp_path):
+    sample_gaps = {
+        "anisotropic": [1.785, 0.81, 0.76],
+        "blobs": [1.297, 1.1, 0.903]
+    }
+    file = tmp_path / "config.json"
+    file.write_text(json.dumps(sample_gaps), encoding="utf-8")
+    gaps = get_gaps_by_dataset(
+        gaps_json=file
+    )
+    assert gaps["anisotropic"] == sample_gaps["anisotropic"]
+    assert gaps["blobs"] == sample_gaps["blobs"]
+
 
 def test_get_tier_rows_for_dataset(sample_tiers_csv):
     sample_tiers_df = pd.read_csv(sample_tiers_csv)
@@ -184,3 +151,37 @@ def test_get_grouped_row(sample_tiers_csv):
         "normalization method": normalizations,
         "cost tier": cost_tier
     }
+
+
+def test_get_tiers_by_dataset(sample_tiers_csv):
+    tier_table = get_tiers_by_dataset(
+        tiers_csv=sample_tiers_csv,
+        datasets=test_datasets,
+        normalization_methods=normalization_methods,
+        classes=""
+    )
+
+    expected_anisotropic = {
+        "classifier": ["artificial neural networks"],
+        "evaluation method": ["holdout"],
+        "normalization method": ["minmax, unnormalized"],
+        "cost tier": [1]
+    }
+    expected_anisotropic_df = pd.DataFrame(expected_anisotropic)
+    expected_blobs = {
+        "classifier": ["artificial neural networks"],
+        "evaluation method": ["holdout"],
+        "normalization method": ["all"],
+        "cost tier": [2]
+    }
+    expected_blobs_df = pd.DataFrame(expected_blobs)
+
+    assert tier_table["anisotropic"] == expected_anisotropic_df.to_html(
+            classes="",
+            index=False
+        )
+    assert tier_table["blobs"] == expected_blobs_df.to_html(
+            classes="",
+            index=False
+        )
+
