@@ -5,13 +5,18 @@ import textwrap
 from ml_comparison.cost_calculations.parse_tier_data import (
     get_tiers_by_dataset,
     get_gaps_by_dataset,
-    get_silhouettes_by_dataset
+    get_silhouettes_by_dataset,
+    get_group_normalization_methods,
+    get_grouped_row,
+    get_tier_rows_for_dataset,
+    is_given_group
 )
 from ml_comparison.classifiers import normalization_methods
 
 test_datasets = ["blobs", "anisotropic"]
 
-def test_get_tiers_by_dataset(tmp_path):
+@pytest.fixture(name="sample_tiers_csv")
+def _sample_tiers_csv(tmp_path):
     file = tmp_path / "sample.csv"
     file.write_text(textwrap.dedent(
     """\
@@ -22,12 +27,15 @@ def test_get_tiers_by_dataset(tmp_path):
     blobs,artificial neural networks,holdout,unnormalized,0.00498641000001495,2
     blobs,artificial neural networks,holdout,zscore,0.004859314000015,2
     """
-    )
-    )
+    ))
+    return file
+
+
+def test_get_tiers_by_dataset(sample_tiers_csv):
     tier_table = get_tiers_by_dataset(
-        tiers_csv=file,
+        tiers_csv=sample_tiers_csv,
         datasets=test_datasets,
-        norm_methods=normalization_methods,
+        normalization_methods=normalization_methods,
         classes=""
     )
 
@@ -110,3 +118,69 @@ def test_get_silhouettes_by_dataset(tmp_path):
         classes="",
         index=False
     )
+
+def test_get_tier_rows_for_dataset(sample_tiers_csv):
+    sample_tiers_df = pd.read_csv(sample_tiers_csv)
+    actual = get_tier_rows_for_dataset(sample_tiers_df, "anisotropic")
+    expected_dict = {
+        "classifier": ["artificial neural networks", "artificial neural networks"],
+        "evaluation_method": ["holdout", "holdout"],
+        "normalization_method": ["minmax", "unnormalized"],
+        "cost_tier": [1, 1]
+    }
+    expected_df = pd.DataFrame(expected_dict)
+    pd.testing.assert_frame_equal(actual, expected_df)
+
+
+def test_is_given_group(sample_tiers_csv):
+    sample_tiers_df = pd.read_csv(sample_tiers_csv)
+    current = get_tier_rows_for_dataset(sample_tiers_df, "anisotropic")
+    actual = is_given_group(
+        current=current,
+        cost_tier=1,
+        classifier="artificial neural networks",
+        evaluation_method="holdout"
+    )
+    expected = (pd.Series([True, True]))
+    pd.testing.assert_series_equal(actual, expected)
+
+
+def test_get_group_normalization_methods(sample_tiers_csv):
+    current = get_tier_rows_for_dataset(pd.read_csv(sample_tiers_csv), "anisotropic")
+    is_target = is_given_group(
+        current=current,
+        cost_tier=1,
+        classifier="artificial neural networks",
+        evaluation_method="holdout"
+    )
+    actual = get_group_normalization_methods(
+        current=current,
+        is_target=is_target,
+        normalization_methods=normalization_methods
+    )
+    assert actual == "minmax, unnormalized"
+
+
+def test_get_grouped_row(sample_tiers_csv):
+    current = get_tier_rows_for_dataset(pd.read_csv(sample_tiers_csv), "anisotropic")
+    sample_tiers_df = pd.read_csv(sample_tiers_csv)
+
+    classifier = str(sample_tiers_df.iloc[0, 1])
+    evaluation_method = str(sample_tiers_df.iloc[0, 2])
+    cost_tier = int(str(sample_tiers_df.iloc[0, 5]))
+    normalizations = [str(sample_tiers_df.iloc[0, 3]), str(sample_tiers_df.iloc[1, 3])]
+    normalizations = (", ").join(normalizations)
+
+    actual = get_grouped_row(
+        current=current,
+        classifier=classifier,
+        evaluation_method=evaluation_method,
+        normalization_methods=normalization_methods,
+        cost_tier=cost_tier
+    )
+    assert actual == {
+        "classifier": classifier,
+        "evaluation method": evaluation_method,
+        "normalization method": normalizations,
+        "cost tier": cost_tier
+    }

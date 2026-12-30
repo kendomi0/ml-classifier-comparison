@@ -23,24 +23,62 @@ def get_gaps_by_dataset(gaps_json):
     return gaps_dict
 
 
-def get_tiers_by_dataset(tiers_csv, datasets, norm_methods, classes):
+def get_tier_rows_for_dataset(df: pd.DataFrame, dataset: str) -> pd.DataFrame:
+    return df[df["dataset"] == dataset].drop(columns=["median_time", "dataset"]).copy()
+
+
+def is_given_group(current: pd.DataFrame, cost_tier: int, classifier: str, evaluation_method: str) -> pd.Series:
+    return (current["cost_tier"] == cost_tier) & (current["classifier"] == classifier) & (current["evaluation_method"] == evaluation_method)
+
+
+def get_group_normalization_methods(current: pd.DataFrame, is_target, normalization_methods: dict) -> str:
+    count = (is_target).sum()
+    if count > 1:
+        normalizations = "all"
+        if count < len(normalization_methods):
+            normalizations = current["normalization_method"].tolist()
+            normalizations = (", ").join(normalizations)
+    else:
+        normalizations = current.loc[is_target, 'normalization_method'].iloc[0]
+    return normalizations
+
+
+def get_grouped_row(current: pd.DataFrame, classifier: str, evaluation_method: str, cost_tier: int, normalization_methods: dict) -> dict:
+    is_target = is_given_group(
+        current=current,
+        cost_tier=cost_tier,
+        classifier=classifier,
+        evaluation_method=evaluation_method
+    )
+    normalizations = get_group_normalization_methods(
+        current=current,
+        is_target=is_target,
+        normalization_methods=normalization_methods
+    )
+    new_row = {
+        'classifier': classifier,
+        'evaluation method': evaluation_method,
+        'normalization method': normalizations,
+        "cost tier": cost_tier,
+        }
+    return new_row
+
+
+def get_tiers_by_dataset(tiers_csv, datasets, normalization_methods, classes):
     costs_df = pd.read_csv(tiers_csv)
     costs_dict = {}
     for dataset in datasets:
         costs_dict[dataset] = []
-        current = costs_df[costs_df["dataset"] == dataset].drop(columns=["median_time", "dataset"]).copy()
+        current = get_tier_rows_for_dataset(costs_df, dataset)
         groups = current.groupby(["classifier", "evaluation_method", "cost_tier"])["normalization_method"]
         for (classifier, evaluation_method, cost_tier), _ in groups:
-            is_target = (current["cost_tier"] == cost_tier) & (current["classifier"] == classifier) & (current["evaluation_method"] == evaluation_method)
-            count = (is_target).sum()
-            if count > 1:
-                normalizations = "all"
-                if count < len(norm_methods):
-                    normalizations = current["normalization_method"].tolist()
-                    normalizations = (", ").join(normalizations)
-            else:
-                normalizations = current.loc[is_target, 'normalization_method'].iloc[0]
-            new_row = {'classifier': classifier, 'evaluation method': evaluation_method, 'normalization method': normalizations, "cost tier": cost_tier}
+            new_row = get_grouped_row(
+                current=current,
+                classifier=classifier,
+                evaluation_method=evaluation_method,
+                cost_tier=cost_tier,
+                normalization_methods=normalization_methods
+            )
             costs_dict[dataset].append(new_row)
         converted_df = pd.DataFrame(costs_dict[dataset])
         converted_df = converted_df.sort_values('cost tier')
