@@ -10,8 +10,8 @@ from ml_comparison.cost_calculations.parse_tier_data import (
     get_grouped_row,
     get_tier_rows_for_dataset,
     is_given_group,
-    get_mins_maxes_by_tier,
     MIN_MAX_COLUMNS,
+    get_min_maxes_by_category,
     visualize_tiers
 )
 from ml_comparison.classifiers import normalization_methods
@@ -204,38 +204,66 @@ def _sample_mins_maxes_csv(tmp_path):
     ))
     return file
 
-
-def test_get_mins_maxes_by_tier(sample_mins_maxes_csv):
-    actual = get_mins_maxes_by_tier(
+@pytest.mark.parametrize(
+    "category, category_items", [
+        ("cost_tier", 2),
+        ("dataset", ["anisotropic", "blobs"])]
+)
+def test_get_mins_maxes_by_category(sample_mins_maxes_csv, category, category_items):
+    actual = get_min_maxes_by_category(
+        category=category,
+        category_items=category_items,
         mins_maxes_csv=sample_mins_maxes_csv,
-        tiers=2,
         classes=""
     )
 
     sample_mins_maxes_df = pd.read_csv(sample_mins_maxes_csv)
     expected = {}
     datasets = ["anisotropic", "blobs"]
-    expected_tier1 = {
-        "Dataset": datasets,
-        MIN_MAX_COLUMNS["min"]: [sample_mins_maxes_df.iloc[0,2], sample_mins_maxes_df.iloc[2,2]],
-        MIN_MAX_COLUMNS["max"]: [sample_mins_maxes_df.iloc[0,3], sample_mins_maxes_df.iloc[2,3]]
-    }
-    expected_tier2 = {
-        "Dataset": datasets,
-        MIN_MAX_COLUMNS["min"]: [sample_mins_maxes_df.iloc[1,2], sample_mins_maxes_df.iloc[3,2]],
-        MIN_MAX_COLUMNS["max"]: [sample_mins_maxes_df.iloc[1,3], sample_mins_maxes_df.iloc[3,3]]
-    }
-    expected[1] = pd.DataFrame(expected_tier1)
-    expected[2] = pd.DataFrame(expected_tier2)
+    if category == "cost_tier":
+        expected_tier1 = {
+            "Dataset": datasets,
+            MIN_MAX_COLUMNS["min"]: [sample_mins_maxes_df.iloc[0,2], sample_mins_maxes_df.iloc[2,2]],
+            MIN_MAX_COLUMNS["max"]: [sample_mins_maxes_df.iloc[0,3], sample_mins_maxes_df.iloc[2,3]]
+        }
+        expected_tier2 = {
+            "Dataset": datasets,
+            MIN_MAX_COLUMNS["min"]: [sample_mins_maxes_df.iloc[1,2], sample_mins_maxes_df.iloc[3,2]],
+            MIN_MAX_COLUMNS["max"]: [sample_mins_maxes_df.iloc[1,3], sample_mins_maxes_df.iloc[3,3]]
+        }
+        expected[1] = pd.DataFrame(expected_tier1)
+        expected[2] = pd.DataFrame(expected_tier2)
 
-    assert actual[1] == expected[1].to_html(
+        assert actual[1] == expected[1].to_html(
         classes="",
         index=False
     )
-    assert actual[2] == expected[2].to_html(
-        classes="",
-        index=False
-    )
+        assert actual[2] == expected[2].to_html(
+            classes="",
+            index=False
+        )
+    if category == "dataset":
+        expected_anisotropic = {
+            "Cost Tier": [1,2],
+            MIN_MAX_COLUMNS["min"]: [sample_mins_maxes_df.iloc[0,2], sample_mins_maxes_df.iloc[1,2]],
+            MIN_MAX_COLUMNS["max"]: [sample_mins_maxes_df.iloc[0,3], sample_mins_maxes_df.iloc[1,3]]
+        }
+        expected_blobs = {
+            "Cost Tier": [1,2],
+            MIN_MAX_COLUMNS["min"]: [sample_mins_maxes_df.iloc[2,2], sample_mins_maxes_df.iloc[3,2]],
+            MIN_MAX_COLUMNS["max"]: [sample_mins_maxes_df.iloc[2,3], sample_mins_maxes_df.iloc[3,3]]
+        }
+        expected["anisotropic"] = pd.DataFrame(expected_anisotropic)
+        expected["blobs"] = pd.DataFrame(expected_blobs)
+
+        assert actual["anisotropic"] == expected["anisotropic"].to_html(
+            classes="",
+            index=False
+        )
+        assert actual["blobs"] == expected["blobs"].to_html(
+            classes="",
+            index=False
+        )
 
 
 def test_visualize_tiers(mocker, sample_tiers_csv, monkeypatch, tmp_path):

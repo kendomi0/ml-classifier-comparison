@@ -110,7 +110,7 @@
                         View by Dataset
                     </label>
                 </div>
-                    {% for tier, mins_maxes in mins_maxes_dict.items() %}
+                    {% for tier, mins_maxes in mins_maxes_by_tier.items() %}
                     <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out tier-collapsible view-collapsible">
                         <input type="checkbox"/>
                         <div class="collapse-title font-semibold">
@@ -123,7 +123,7 @@
                         </div>
                     </div>
                     {% endfor %}
-                    {% for dataset, mins_maxes in mins_maxes_datasets.items() %}
+                    {% for dataset, mins_maxes in mins_maxes_by_dataset.items() %}
                     <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out dataset-collapsible view-collapsible hidden">
                         <input type="checkbox"/>
                         <div class="collapse-title font-semibold">

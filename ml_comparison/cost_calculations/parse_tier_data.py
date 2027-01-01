@@ -106,30 +106,21 @@ MIN_MAX_COLUMNS = {
 }
 
 
-def get_mins_maxes_by_tier(mins_maxes_csv: str | Path, tiers: int, classes: str) -> dict:
+def get_min_maxes_by_category(category: str, category_items: list | dict | int, mins_maxes_csv: str | Path, classes: str) -> dict:
     mins_maxes_df = pd.read_csv(mins_maxes_csv)
-    mins_maxes_by_tier = {}
-    for i in range(1, tiers+1):
-        rows = mins_maxes_df[mins_maxes_df["cost_tier"] == i].drop(columns=["cost_tier"])
-        renamed_rows = rows.rename(columns={"dataset": "Dataset", "min_median": MIN_MAX_COLUMNS['min'], "max_median": MIN_MAX_COLUMNS['max']})
-        mins_maxes_by_tier[i] = renamed_rows.to_html(
+    mins_maxes_by_category = {}
+    items = range(1, category_items + 1) if isinstance(category_items, int) else category_items
+    if isinstance(category_items, int):
+        items = range(1, category_items + 1)
+    for item in items:
+        rows = mins_maxes_df[mins_maxes_df[category] == item].drop(columns=[category])
+        column = rows.columns[0]
+        renamed_rows = rows.rename(columns={rows.columns[0]: column.replace("_", " ").title(), "min_median": MIN_MAX_COLUMNS['min'], "max_median": MIN_MAX_COLUMNS['max']})
+        mins_maxes_by_category[item] = renamed_rows.to_html(
             classes=classes,
             index=False
         )
-    return mins_maxes_by_tier
-
-
-def get_mins_maxes_by_dataset(mins_maxes_csv: str | Path, datasets: list | dict, classes: str) -> dict:
-    mins_maxes_df = pd.read_csv(mins_maxes_csv)
-    mins_maxes_by_dataset = {}
-    for dataset in datasets:
-        rows = mins_maxes_df[mins_maxes_df["dataset"] == dataset].drop(columns=["dataset"])
-        renamed_rows = rows.rename(columns={"cost_tier": "Cost Tier", "min_median": MIN_MAX_COLUMNS['min'], "max_median": MIN_MAX_COLUMNS['max']})
-        mins_maxes_by_dataset[dataset] = renamed_rows.to_html(
-            classes=classes,
-            index=False
-        )
-    return mins_maxes_by_dataset
+    return mins_maxes_by_category
 
 
 def visualize_tiers(tiers_csv: str | Path, datasets: list | dict, tiers: int) -> None:
