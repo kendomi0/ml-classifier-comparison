@@ -95,17 +95,40 @@
         <input type="checkbox"/>
         <div class="collapse-title font-semibold">
             <div class="flex gap-2 text-lg text-capitalize">
-                Minimum and Maximum Median Runtimes by Tier
+                Minimum and Maximum Median Runtimes by Tier and Dataset
             </div>
         </div>
         <div class="collapse-content text-sm">
             <div class="flex flex-col gap-5">
+                <div class="views flex gap-3">
+                    <label class="label">
+                        <input type="radio" name="view" value="tier" checked="checked" class="radio" />
+                        View by Tier
+                    </label>
+                    <label class="label">
+                        <input type="radio" name="view" value="dataset" class="radio" />
+                        View by Dataset
+                    </label>
+                </div>
                     {% for tier, mins_maxes in mins_maxes_dict.items() %}
-                    <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out">
+                    <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out tier-collapsible view-collapsible">
                         <input type="checkbox"/>
                         <div class="collapse-title font-semibold">
                             <div class="flex gap-2 capitalize">
                                 Tier {{ tier }}
+                            </div>
+                        </div>
+                        <div class="collapse-content text-sm">
+                            {{ mins_maxes | safe }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% for dataset, mins_maxes in mins_maxes_datasets.items() %}
+                    <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out dataset-collapsible view-collapsible hidden">
+                        <input type="checkbox"/>
+                        <div class="collapse-title font-semibold">
+                            <div class="flex gap-2 capitalize">
+                                {{ dataset }}
                             </div>
                         </div>
                         <div class="collapse-content text-sm">

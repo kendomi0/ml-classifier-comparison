@@ -23,7 +23,8 @@ from ml_comparison.cost_calculations.parse_tier_data import (
     get_gaps_by_dataset,
     get_silhouettes_by_dataset,
     get_tiers_by_dataset,
-    get_mins_maxes_by_tier
+    get_mins_maxes_by_tier,
+    get_mins_maxes_by_dataset,
 )
 import json
 import pandas as pd
@@ -159,4 +160,5 @@ def show_computational_cost_tiers_docs():
         gaps_dict=get_gaps_by_dataset(TIER_FILES["gaps"]),
         costs_dict=get_tiers_by_dataset(TIER_FILES["tiers"], datasets_dict, normalization_methods, "table mt-0 text-base capitalize"),
         mins_maxes_dict=get_mins_maxes_by_tier(TIER_FILES["mins_maxes"], TIERS, "table text-base capitalize-cells"),
+        mins_maxes_datasets=get_mins_maxes_by_dataset(TIER_FILES["mins_maxes"], datasets_dict, "table text-base capitalize-cells"),
         datasets=datasets_dict)

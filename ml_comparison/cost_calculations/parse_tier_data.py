@@ -119,6 +119,19 @@ def get_mins_maxes_by_tier(mins_maxes_csv: str | Path, tiers: int, classes: str)
     return mins_maxes_by_tier
 
 
+def get_mins_maxes_by_dataset(mins_maxes_csv: str | Path, datasets: list | dict, classes: str) -> dict:
+    mins_maxes_df = pd.read_csv(mins_maxes_csv)
+    mins_maxes_by_dataset = {}
+    for dataset in datasets:
+        rows = mins_maxes_df[mins_maxes_df["dataset"] == dataset].drop(columns=["dataset"])
+        renamed_rows = rows.rename(columns={"cost_tier": "Cost Tier", "min_median": MIN_MAX_COLUMNS['min'], "max_median": MIN_MAX_COLUMNS['max']})
+        mins_maxes_by_dataset[dataset] = renamed_rows.to_html(
+            classes=classes,
+            index=False
+        )
+    return mins_maxes_by_dataset
+
+
 def visualize_tiers(tiers_csv: str | Path, datasets: list | dict, tiers: int) -> None:
     df = pd.read_csv(tiers_csv)
 
