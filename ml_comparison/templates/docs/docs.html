@@ -49,7 +49,7 @@
                     Documentation
                 </p>
                 {% for page, path in docs_pages.items() %}
-                <a href="{{ path }}" class="px-3 capitalize py-1 font-normal opacity-90 hover:text-accent-main {{ 'text-accent-main font-semibold' if current_page == page }}">
+                <a href="{{ path }}" class="px-3 capitalize py-1 font-normal opacity-90 hover:text-accent-main hover:text-shadow-[0.5px_0_0_currentColor] {{ 'text-accent-main text-shadow-[0.5px_0_0_currentColor]' if current_page == page }}">
                     {{ page }}
                 </a>
                 {% endfor %}
