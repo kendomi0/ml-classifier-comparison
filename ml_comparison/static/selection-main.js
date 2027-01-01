@@ -1,4 +1,5 @@
 import { LoadingScreen } from "./loading-screen.js";
+import { setAllPlots } from "./setting-images.js";
 
 const form = document.querySelector('form');
 
@@ -116,60 +117,4 @@ evaluationFieldset.addEventListener('change', () => {
     }
 })
 
-
-// Scatter plot modals
-
-const plotDir = "./static/images/plots"
-
-const datasets = ["noisy circles", "noisy moons", "blobs", "anisotropic", "varied"]
-
-const modalIcons = document.querySelectorAll('.modal-icons');
-
-const userPreference = window.matchMedia('(prefers-color-scheme: dark)');
-
-const themeToggle = document.querySelector('#theme-toggle')
-
-const themes = {
-    "black": "dark", 
-    "wireframe": "light"
-};
-
-function setPlotTheme(plot, dataset) {
-    const datasetUnderscores = dataset.replaceAll(" ", "_");
-    const currentTheme = document.documentElement.getAttribute('data-theme');
-    const theme = themes[currentTheme]
-    plot.src =`${plotDir}/${datasetUnderscores}_plot_${theme}.png`
-}
-
-datasets.forEach((dataset) => {
-    const datasetHyphens = dataset.replaceAll(" ", "-");
-    const modal = document.getElementById(`${datasetHyphens}-modal`);
-    const modalIcon = document.getElementById(`${datasetHyphens}-icon`);
-    const modalClose = modal.querySelector('.modal-close');
-    const plot = modal.querySelector('.plot');
-
-    setPlotTheme(plot, dataset);
-
-    themeToggle.addEventListener('change', () => {
-        setPlotTheme(plot, dataset);
-    })
-
-    userPreference.addEventListener('change', () => {
-        setPlotTheme(plot, dataset);
-    })
-
-    modalIcon.addEventListener('click', (event) => {
-        event.stopPropagation();
-        event.preventDefault();
-        modal.showModal();
-    })
-
-    modal.addEventListener('click', (event) => {
-        event.stopPropagation();
-        event.preventDefault();
-    });
-
-    modalClose.addEventListener('click', () => {
-        modal.close();
-    })
-})
+setAllPlots("scatter");
