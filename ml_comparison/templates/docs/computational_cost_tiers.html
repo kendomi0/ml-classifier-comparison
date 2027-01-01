@@ -116,6 +116,34 @@
                 </div>
             </div>
         </div>
+    <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out">
+        <input type="checkbox"/>
+        <div class="collapse-title font-semibold">
+            <div class="flex gap-2 text-lg text-capitalize">
+                Plots of Tiers by Runtime for each Dataset
+            </div>
+        </div>
+        <div class="collapse-content text-sm">
+            <div class="flex flex-col gap-5">
+                {% for dataset in datasets %}
+                    <div class="collapse collapse-arrow bg-base-100 border border-base-300 rounded-2xl transition-[grid-template-rows, colors] duration-300 ease-in-out">
+                        <input type="checkbox"/>
+                        <div class="collapse-title font-semibold">
+                            <div class="flex gap-2 capitalize">
+                                {{ dataset }}
+                            </div>
+                        </div>
+                        <div class="collapse-content text-sm">
+                            <img alt="{{ dataset }} tier plot" class="tier-plot {{ dataset | replace(' ', '-') }}-tier-plot w-150 h-auto">
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
 </div>
+{% endblock %}
 
+{% block scripts %}
+<script type="module" src="{{ url_for('static', filename='./setting-images.js') }}"></script>
 {% endblock %}

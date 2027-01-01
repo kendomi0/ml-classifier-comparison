@@ -1,6 +1,11 @@
 import json
 import pandas as pd
+import seaborn
+import matplotlib.pyplot as plt
 from pathlib import Path
+from ml_comparison.plotting import (
+    output_dir
+)
 
 TIERS = 4
 
@@ -111,3 +116,53 @@ def get_mins_maxes_by_tier(mins_maxes_csv: str | Path, tiers: int, classes: str)
             index=False
         )
     return mins_maxes_by_tier
+
+
+def visualize_tiers(tiers_csv: str | Path, datasets: list | dict, tiers: int):
+    df = pd.read_csv(tiers_csv)
+
+    light_palette = ["#32127A", "#783012", "#127830", "#DF00FF", "#FFDD00"]
+    dark_palette = ["#99FFFF", "#CC99FF", "#FF9999", "#CCFF99", "#FF99FF"]
+
+    for dataset in datasets:
+        for use_dark in [True, False]:
+            if use_dark:
+                theme = "dark"
+                style = "dark_background"
+                palette = dark_palette
+            else:
+                theme = "light"
+                style = "default"
+                palette = light_palette
+            plt.style.use(style)
+            dataset_df = df[df["dataset"] == dataset]
+            seaborn.stripplot(
+                data=dataset_df,
+                x="median_time",
+                hue="cost_tier",
+                palette=palette[:tiers]
+            )
+
+            plt.xscale("log")
+
+            plt.xlabel("Median Runtime (s)")
+            plt.ylabel("Cost Tier")
+            plt.title(f"Tiers by Runtime ({dataset.title()})")
+            legend = plt.gca().get_legend()
+            if legend is not None:
+                legend.set_title("Cost Tier")
+            plt.gca().xaxis.set_major_formatter("{x:g}")
+
+            file_path = f"{dataset.replace(" ", "_")}_tiers_{theme}.png"
+            plt.savefig(output_dir / "tier_plots" / file_path, dpi=300, bbox_inches="tight")
+            plt.close()
+
+
+if __name__ == "__main__":
+    from ml_comparison.data import datasets_dict
+
+    visualize_tiers(
+        tiers_csv=TIER_FILES["tiers"],
+        datasets=datasets_dict,
+        tiers=4
+    )

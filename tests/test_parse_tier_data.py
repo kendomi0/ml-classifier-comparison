@@ -11,7 +11,8 @@ from ml_comparison.cost_calculations.parse_tier_data import (
     get_tier_rows_for_dataset,
     is_given_group,
     get_mins_maxes_by_tier,
-    MIN_MAX_COLUMNS
+    MIN_MAX_COLUMNS,
+    visualize_tiers
 )
 from ml_comparison.classifiers import normalization_methods
 
@@ -234,3 +235,29 @@ def test_get_mins_maxes_by_tier(sample_mins_maxes_csv):
         classes="",
         index=False
     )
+
+
+def test_visualize_tiers(mocker, sample_tiers_csv):
+    mock_seaborn = mocker.patch("ml_comparison.cost_calculations.parse_tier_data.seaborn")
+    sample_tiers_df = pd.read_csv(sample_tiers_csv)
+
+    visualize_tiers(
+        tiers_csv=sample_tiers_csv,
+        datasets=test_datasets,
+        tiers=2
+    )
+
+    assert mock_seaborn.stripplot.call_count == len(test_datasets) * 2
+    for call in mock_seaborn.stripplot.call_args_list:
+        assert call.kwargs["x"] == "median_time"
+        assert call.kwargs["hue"] == "cost_tier"
+
+    dataset_dfs = [
+        call.kwargs["data"]
+        for call in mock_seaborn.stripplot.call_args_list 
+        if "data" in call.kwargs
+    ]
+
+    for dataset in test_datasets:
+        dataset_df = sample_tiers_df[sample_tiers_df["dataset"] == dataset]
+        assert any(dataset_df.equals(df) for df in dataset_dfs)
