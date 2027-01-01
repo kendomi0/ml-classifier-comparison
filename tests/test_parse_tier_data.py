@@ -15,6 +15,7 @@ from ml_comparison.cost_calculations.parse_tier_data import (
     visualize_tiers
 )
 from ml_comparison.classifiers import normalization_methods
+from ml_comparison.cost_calculations import parse_tier_data
 
 test_datasets = ["blobs", "anisotropic"]
 
@@ -237,9 +238,12 @@ def test_get_mins_maxes_by_tier(sample_mins_maxes_csv):
     )
 
 
-def test_visualize_tiers(mocker, sample_tiers_csv):
+def test_visualize_tiers(mocker, sample_tiers_csv, monkeypatch, tmp_path):
     mock_seaborn = mocker.patch("ml_comparison.cost_calculations.parse_tier_data.seaborn")
     sample_tiers_df = pd.read_csv(sample_tiers_csv)
+
+    monkeypatch.setattr(parse_tier_data, "output_dir", tmp_path)
+    (tmp_path / "tier_plots").mkdir()
 
     visualize_tiers(
         tiers_csv=sample_tiers_csv,
