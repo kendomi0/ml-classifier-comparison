@@ -16,7 +16,7 @@ TIER_FILES = {
     "mins_maxes": "ml_comparison/cost_calculations/tier_mins_maxes.csv"
 }
 
-def get_silhouettes_by_dataset(silhouettes_csv, datasets, classes):
+def get_silhouettes_by_dataset(silhouettes_csv: str | Path, datasets: list | dict, classes: str) -> dict:
     silhouette_df = pd.read_csv(silhouettes_csv)
     silhouette_dict = {}
     for dataset in datasets:
@@ -26,7 +26,7 @@ def get_silhouettes_by_dataset(silhouettes_csv, datasets, classes):
     return silhouette_dict
 
 
-def get_gaps_by_dataset(gaps_json):
+def get_gaps_by_dataset(gaps_json: str | Path) -> dict:
     with open(gaps_json, "r", encoding="utf-8") as file:
         gaps_dict = json.load(file)
     return gaps_dict
@@ -73,7 +73,7 @@ def get_grouped_row(current: pd.DataFrame, classifier: str, evaluation_method: s
     return new_row
 
 
-def get_tiers_by_dataset(tiers_csv, datasets, normalization_methods, classes):
+def get_tiers_by_dataset(tiers_csv: str | Path, datasets: list | dict, normalization_methods: list | dict, classes: str) -> dict:
     costs_df = pd.read_csv(tiers_csv)
     costs_dict = {}
     for dataset in datasets:
@@ -97,6 +97,7 @@ def get_tiers_by_dataset(tiers_csv, datasets, normalization_methods, classes):
         )
     return costs_dict
 
+
 MIN_MAX_COLUMN_NAME = "Median (s)"
 
 MIN_MAX_COLUMNS = {
@@ -118,7 +119,7 @@ def get_mins_maxes_by_tier(mins_maxes_csv: str | Path, tiers: int, classes: str)
     return mins_maxes_by_tier
 
 
-def visualize_tiers(tiers_csv: str | Path, datasets: list | dict, tiers: int):
+def visualize_tiers(tiers_csv: str | Path, datasets: list | dict, tiers: int) -> None:
     df = pd.read_csv(tiers_csv)
 
     light_palette = ["#32127A", "#783012", "#127830", "#DF00FF", "#FFDD00"]
