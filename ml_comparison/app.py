@@ -17,13 +17,12 @@ from ml_comparison.ranking_formatting import (
     get_table_headers,
     show_method_as_table_header,
 )
+from ml_comparison.utils import (
+    load_json
+)
 from ml_comparison.cost_calculations.parse_tier_data import (
-    TIERS,
     TIER_FILES,
-    get_gaps_by_dataset,
-    get_silhouettes_by_dataset,
-    get_tiers_by_dataset,
-    get_min_maxes_by_category
+    TIER_OUTPUT_PATHS
 )
 import json
 import pandas as pd
@@ -153,20 +152,17 @@ def show_docs():
 
 @app.route("/docs/computational-cost-tiers")
 def show_computational_cost_tiers_docs():
+    costs_dict = load_json(TIER_OUTPUT_PATHS["tiers"])
+    mins_maxes_by_tier = load_json(TIER_OUTPUT_PATHS["mm_by_cost_tier"])
+    mins_maxes_by_dataset = load_json(TIER_OUTPUT_PATHS["mm_by_dataset"])
+    silhouette_dict = load_json(TIER_OUTPUT_PATHS["silhouettes"])
+    gaps_dict=load_json(TIER_FILES["gaps"])
+    
     return render_template("/docs/computational_cost_tiers.html",
         WEBSITE_NAME=WEBSITE_NAME,
-        silhouette_dict=get_silhouettes_by_dataset(TIER_FILES["silhouettes"], datasets_dict, "table text-base"),
-        gaps_dict=get_gaps_by_dataset(TIER_FILES["gaps"]),
-        costs_dict=get_tiers_by_dataset(TIER_FILES["tiers"], datasets_dict, normalization_methods, "table mt-0 text-base capitalize"),
-        mins_maxes_by_tier=get_min_maxes_by_category(
-            category="cost_tier",
-            category_items=TIERS,
-            mins_maxes_df=TIER_FILES["mins_maxes"],
-            classes="table text-base mt-0 capitalize-cells"),
-        mins_maxes_by_dataset=get_min_maxes_by_category(
-            category="dataset",
-            category_items=datasets_dict,
-            mins_maxes_df=TIER_FILES["mins_maxes"],
-            classes="table text-base mt-0 capitalize-cells"
-            ),
+        silhouette_dict=silhouette_dict,
+        gaps_dict=gaps_dict,
+        costs_dict=costs_dict,
+        mins_maxes_by_tier=mins_maxes_by_tier,
+        mins_maxes_by_dataset=mins_maxes_by_dataset,
         datasets=datasets_dict)

@@ -2,12 +2,28 @@ import json
 import pandas as pd
 import seaborn
 import matplotlib.pyplot as plt
+from ml_comparison.utils import (
+    load_json,
+    save_json
+)
 from pathlib import Path
 from ml_comparison.plotting import (
+    BASE_DIR,
     output_dir
 )
 
 TIERS = 4
+
+OUTPUT_PATH = lambda path: BASE_DIR / "cost_calculations" / path
+
+
+TIER_OUTPUT_PATHS = {
+    "tiers": OUTPUT_PATH("tiers_by_dataset_html.json"),
+    "silhouettes": OUTPUT_PATH("silhouettes_by_dataset_html.json"),
+    "mm_by_dataset": OUTPUT_PATH("mins_maxes_by_dataset_html.json"),
+    "mm_by_cost_tier": OUTPUT_PATH("mins_maxes_by_cost_tier_html.json")
+}
+
 
 TIER_FILES = {
     "tiers": pd.read_csv("ml_comparison/cost_calculations/results_with_costs.csv"),
@@ -16,20 +32,15 @@ TIER_FILES = {
     "mins_maxes": pd.read_csv("ml_comparison/cost_calculations/tier_mins_maxes.csv")
 }
 
-def get_silhouettes_by_dataset(silhouettes_df: pd.DataFrame, datasets: list | dict, classes: str) -> dict:
+
+def get_silhouettes_by_dataset(silhouettes_df: pd.DataFrame, datasets: list | dict, classes: str, path: str | Path) -> None:
     silhouettes_df = silhouettes_df.copy()
     silhouette_dict = {}
     for dataset in datasets:
         silhouette_dict[dataset] = silhouettes_df[silhouettes_df["dataset"] == dataset].drop(columns="dataset").rename(columns={"silhouette": "Score"}).copy().to_html(
             classes=classes,
             index=False)
-    return silhouette_dict
-
-
-def get_gaps_by_dataset(gaps_json: str | Path) -> dict:
-    with open(gaps_json, "r", encoding="utf-8") as file:
-        gaps_dict = json.load(file)
-    return gaps_dict
+    save_json(silhouette_dict, path)
 
 
 def get_tier_rows_for_dataset(df: pd.DataFrame, dataset: str) -> pd.DataFrame:
@@ -73,7 +84,7 @@ def get_grouped_row(current: pd.DataFrame, classifier: str, evaluation_method: s
     return new_row
 
 
-def get_tiers_by_dataset(costs_df: pd.DataFrame, datasets: list | dict, normalization_methods: list | dict, classes: str) -> dict:
+def get_tiers_by_dataset(costs_df: pd.DataFrame, datasets: list | dict, normalization_methods: list | dict, classes: str, path: str | Path) -> None:
     costs_df = costs_df.copy()
     costs_dict = {}
     for dataset in datasets:
@@ -95,7 +106,7 @@ def get_tiers_by_dataset(costs_df: pd.DataFrame, datasets: list | dict, normaliz
             classes=classes,
             index=False
         )
-    return costs_dict
+    save_json(costs_dict, path)
 
 
 MIN_MAX_COLUMN_NAME = "Median (s)"
@@ -106,7 +117,7 @@ MIN_MAX_COLUMNS = {
 }
 
 
-def get_min_maxes_by_category(category: str, category_items: list | dict | int, mins_maxes_df: pd.DataFrame, classes: str) -> dict:
+def get_min_maxes_by_category(category: str, category_items: list | dict | int, mins_maxes_df: pd.DataFrame, classes: str, path: str | Path) -> None:
     mins_maxes_df = mins_maxes_df.copy()
     mins_maxes_by_category = {}
     items = range(1, category_items + 1) if isinstance(category_items, int) else category_items
@@ -120,7 +131,7 @@ def get_min_maxes_by_category(category: str, category_items: list | dict | int, 
             classes=classes,
             index=False
         )
-    return mins_maxes_by_category
+    save_json(mins_maxes_by_category, path)
 
 
 def visualize_tiers(costs_df: pd.DataFrame, datasets: list | dict, tiers: int) -> None:
@@ -165,6 +176,38 @@ def visualize_tiers(costs_df: pd.DataFrame, datasets: list | dict, tiers: int) -
 
 if __name__ == "__main__":
     from ml_comparison.data import datasets_dict
+    from ml_comparison.classifiers import normalization_methods
+
+    get_tiers_by_dataset(
+        costs_df=TIER_FILES["tiers"],
+        datasets=datasets_dict,
+        normalization_methods=normalization_methods,
+        classes="table mt-0 text-base capitalize",
+        path=TIER_OUTPUT_PATHS["tiers"]
+    )
+    
+    get_silhouettes_by_dataset(
+        silhouettes_df=TIER_FILES["silhouettes"],
+        datasets=datasets_dict,
+        classes="table text-base",
+        path=TIER_OUTPUT_PATHS["silhouettes"]
+    )
+    
+    get_min_maxes_by_category(
+        category="cost_tier",
+        category_items=TIERS,
+        mins_maxes_df=TIER_FILES["mins_maxes"],
+        classes="table text-base mt-0 capitalize-cells",
+        path=TIER_OUTPUT_PATHS["mm_by_cost_tier"]
+    )
+    
+    get_min_maxes_by_category(
+        category="dataset",
+        category_items=datasets_dict,
+        mins_maxes_df=TIER_FILES["mins_maxes"],
+        classes="table text-base mt-0 capitalize-cells",
+        path=TIER_OUTPUT_PATHS["mm_by_dataset"]
+        )
 
     visualize_tiers(
         costs_df=TIER_FILES["tiers"],

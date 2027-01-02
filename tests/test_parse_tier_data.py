@@ -1,10 +1,8 @@
 import pytest
 import pandas as pd
-import json
 import textwrap
 from ml_comparison.cost_calculations.parse_tier_data import (
     get_tiers_by_dataset,
-    get_gaps_by_dataset,
     get_silhouettes_by_dataset,
     get_group_normalization_methods,
     get_grouped_row,
@@ -14,6 +12,7 @@ from ml_comparison.cost_calculations.parse_tier_data import (
     get_min_maxes_by_category,
     visualize_tiers
 )
+from ml_comparison.utils import load_json
 from ml_comparison.classifiers import normalization_methods
 from ml_comparison.cost_calculations import parse_tier_data
 
@@ -48,11 +47,16 @@ def test_get_silhouettes_by_dataset(tmp_path):
     blobs,5,0.7970790671280076
     """
     ))
-    silhouette_table = get_silhouettes_by_dataset(
+    output = tmp_path / "file.json"
+
+    get_silhouettes_by_dataset(
         silhouettes_df=pd.read_csv(file),
         datasets=test_datasets,
-        classes=""
+        classes="",
+        path = output
     )
+
+    actual = load_json(output)
 
     expected_anisotropic = {
         "k": [3, 4, 5],
@@ -66,28 +70,15 @@ def test_get_silhouettes_by_dataset(tmp_path):
     }
     expected_blobs_df = pd.DataFrame(expected_blobs)
 
-    assert silhouette_table["anisotropic"] == expected_anisotropic_df.to_html(
+    assert actual["anisotropic"] == expected_anisotropic_df.to_html(
         classes="",
         index=False
     )
 
-    assert silhouette_table["blobs"] == expected_blobs_df.to_html(
+    assert actual["blobs"] == expected_blobs_df.to_html(
         classes="",
         index=False
     )
-
-def test_get_gaps_by_dataset(tmp_path):
-    sample_gaps = {
-        "anisotropic": [1.785, 0.81, 0.76],
-        "blobs": [1.297, 1.1, 0.903]
-    }
-    file = tmp_path / "config.json"
-    file.write_text(json.dumps(sample_gaps), encoding="utf-8")
-    gaps = get_gaps_by_dataset(
-        gaps_json=file
-    )
-    assert gaps["anisotropic"] == sample_gaps["anisotropic"]
-    assert gaps["blobs"] == sample_gaps["blobs"]
 
 
 def test_get_tier_rows_for_dataset(sample_tiers_df):
@@ -154,13 +145,17 @@ def test_get_grouped_row(sample_tiers_df):
     }
 
 
-def test_get_tiers_by_dataset(sample_tiers_df):
-    tier_table = get_tiers_by_dataset(
+def test_get_tiers_by_dataset(sample_tiers_df, tmp_path):
+    output = tmp_path / "file.json"
+    get_tiers_by_dataset(
         costs_df=sample_tiers_df,
         datasets=test_datasets,
         normalization_methods=normalization_methods,
-        classes=""
+        classes="",
+        path=output
     )
+
+    actual = load_json(output)
 
     expected_anisotropic = {
         "classifier": ["artificial neural networks"],
@@ -177,11 +172,11 @@ def test_get_tiers_by_dataset(sample_tiers_df):
     }
     expected_blobs_df = pd.DataFrame(expected_blobs)
 
-    assert tier_table["anisotropic"] == expected_anisotropic_df.to_html(
+    assert actual["anisotropic"] == expected_anisotropic_df.to_html(
             classes="",
             index=False
         )
-    assert tier_table["blobs"] == expected_blobs_df.to_html(
+    assert actual["blobs"] == expected_blobs_df.to_html(
             classes="",
             index=False
         )
@@ -201,18 +196,24 @@ def _sample_mins_maxes_df(tmp_path):
     ))
     return pd.read_csv(file)
 
+
 @pytest.mark.parametrize(
     "category, category_items", [
         ("cost_tier", 2),
         ("dataset", ["anisotropic", "blobs"])]
 )
-def test_get_mins_maxes_by_category(sample_mins_maxes_df, category, category_items):
-    actual = get_min_maxes_by_category(
+def test_get_mins_maxes_by_category(sample_mins_maxes_df, category, category_items, tmp_path):
+    output = tmp_path / f"file_{category}.json"
+
+    get_min_maxes_by_category(
         category=category,
         category_items=category_items,
         mins_maxes_df=sample_mins_maxes_df,
-        classes=""
+        classes="",
+        path=output
     )
+
+    actual = load_json(output)
 
     expected = {}
     datasets = ["anisotropic", "blobs"]
@@ -230,11 +231,11 @@ def test_get_mins_maxes_by_category(sample_mins_maxes_df, category, category_ite
         expected[1] = pd.DataFrame(expected_tier1)
         expected[2] = pd.DataFrame(expected_tier2)
 
-        assert actual[1] == expected[1].to_html(
+        assert actual["1"] == expected[1].to_html(
         classes="",
         index=False
     )
-        assert actual[2] == expected[2].to_html(
+        assert actual["2"] == expected[2].to_html(
             classes="",
             index=False
         )
