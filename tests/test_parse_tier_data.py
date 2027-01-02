@@ -19,8 +19,8 @@ from ml_comparison.cost_calculations import parse_tier_data
 
 test_datasets = ["blobs", "anisotropic"]
 
-@pytest.fixture(name="sample_tiers_csv")
-def _sample_tiers_csv(tmp_path):
+@pytest.fixture(name="sample_tiers_df")
+def _sample_tiers_df(tmp_path):
     file = tmp_path / "sample.csv"
     file.write_text(textwrap.dedent(
     """\
@@ -32,7 +32,7 @@ def _sample_tiers_csv(tmp_path):
     blobs,artificial neural networks,holdout,zscore,0.004859314000015,2
     """
     ))
-    return file
+    return pd.read_csv(file)
 
 
 def test_get_silhouettes_by_dataset(tmp_path):
@@ -49,7 +49,7 @@ def test_get_silhouettes_by_dataset(tmp_path):
     """
     ))
     silhouette_table = get_silhouettes_by_dataset(
-        silhouettes_csv=file,
+        silhouettes_df=pd.read_csv(file),
         datasets=test_datasets,
         classes=""
     )
@@ -90,8 +90,7 @@ def test_get_gaps_by_dataset(tmp_path):
     assert gaps["blobs"] == sample_gaps["blobs"]
 
 
-def test_get_tier_rows_for_dataset(sample_tiers_csv):
-    sample_tiers_df = pd.read_csv(sample_tiers_csv)
+def test_get_tier_rows_for_dataset(sample_tiers_df):
     actual = get_tier_rows_for_dataset(sample_tiers_df, "anisotropic")
     expected_dict = {
         "classifier": ["artificial neural networks", "artificial neural networks"],
@@ -103,8 +102,7 @@ def test_get_tier_rows_for_dataset(sample_tiers_csv):
     pd.testing.assert_frame_equal(actual, expected_df)
 
 
-def test_is_given_group(sample_tiers_csv):
-    sample_tiers_df = pd.read_csv(sample_tiers_csv)
+def test_is_given_group(sample_tiers_df):
     current = get_tier_rows_for_dataset(sample_tiers_df, "anisotropic")
     actual = is_given_group(
         current=current,
@@ -116,8 +114,8 @@ def test_is_given_group(sample_tiers_csv):
     pd.testing.assert_series_equal(actual, expected)
 
 
-def test_get_group_normalization_methods(sample_tiers_csv):
-    current = get_tier_rows_for_dataset(pd.read_csv(sample_tiers_csv), "anisotropic")
+def test_get_group_normalization_methods(sample_tiers_df):
+    current = get_tier_rows_for_dataset(sample_tiers_df, "anisotropic")
     is_target = is_given_group(
         current=current,
         cost_tier=1,
@@ -132,9 +130,8 @@ def test_get_group_normalization_methods(sample_tiers_csv):
     assert actual == "minmax, unnormalized"
 
 
-def test_get_grouped_row(sample_tiers_csv):
-    current = get_tier_rows_for_dataset(pd.read_csv(sample_tiers_csv), "anisotropic")
-    sample_tiers_df = pd.read_csv(sample_tiers_csv)
+def test_get_grouped_row(sample_tiers_df):
+    current = get_tier_rows_for_dataset(sample_tiers_df, "anisotropic")
 
     classifier = str(sample_tiers_df.iloc[0, 1])
     evaluation_method = str(sample_tiers_df.iloc[0, 2])
@@ -157,9 +154,9 @@ def test_get_grouped_row(sample_tiers_csv):
     }
 
 
-def test_get_tiers_by_dataset(sample_tiers_csv):
+def test_get_tiers_by_dataset(sample_tiers_df):
     tier_table = get_tiers_by_dataset(
-        tiers_csv=sample_tiers_csv,
+        costs_df=sample_tiers_df,
         datasets=test_datasets,
         normalization_methods=normalization_methods,
         classes=""
@@ -190,8 +187,8 @@ def test_get_tiers_by_dataset(sample_tiers_csv):
         )
 
 
-@pytest.fixture(name="sample_mins_maxes_csv")
-def _sample_mins_maxes_csv(tmp_path):
+@pytest.fixture(name="sample_mins_maxes_df")
+def _sample_mins_maxes_df(tmp_path):
     file = tmp_path / "sample.csv"
     file.write_text(textwrap.dedent(
     """\
@@ -202,22 +199,21 @@ def _sample_mins_maxes_csv(tmp_path):
     blobs,2,0.004859314000015,0.015369083500019049
     """
     ))
-    return file
+    return pd.read_csv(file)
 
 @pytest.mark.parametrize(
     "category, category_items", [
         ("cost_tier", 2),
         ("dataset", ["anisotropic", "blobs"])]
 )
-def test_get_mins_maxes_by_category(sample_mins_maxes_csv, category, category_items):
+def test_get_mins_maxes_by_category(sample_mins_maxes_df, category, category_items):
     actual = get_min_maxes_by_category(
         category=category,
         category_items=category_items,
-        mins_maxes_csv=sample_mins_maxes_csv,
+        mins_maxes_df=sample_mins_maxes_df,
         classes=""
     )
 
-    sample_mins_maxes_df = pd.read_csv(sample_mins_maxes_csv)
     expected = {}
     datasets = ["anisotropic", "blobs"]
     if category == "cost_tier":
@@ -266,15 +262,14 @@ def test_get_mins_maxes_by_category(sample_mins_maxes_csv, category, category_it
         )
 
 
-def test_visualize_tiers(mocker, sample_tiers_csv, monkeypatch, tmp_path):
+def test_visualize_tiers(mocker, sample_tiers_df, monkeypatch, tmp_path):
     mock_seaborn = mocker.patch("ml_comparison.cost_calculations.parse_tier_data.seaborn")
-    sample_tiers_df = pd.read_csv(sample_tiers_csv)
 
     monkeypatch.setattr(parse_tier_data, "output_dir", tmp_path)
     (tmp_path / "tier_plots").mkdir()
 
     visualize_tiers(
-        tiers_csv=sample_tiers_csv,
+        costs_df=sample_tiers_df,
         datasets=test_datasets,
         tiers=2
     )

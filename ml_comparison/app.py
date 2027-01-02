@@ -161,12 +161,12 @@ def show_computational_cost_tiers_docs():
         mins_maxes_by_tier=get_min_maxes_by_category(
             category="cost_tier",
             category_items=TIERS,
-            mins_maxes_csv=TIER_FILES["mins_maxes"],
+            mins_maxes_df=TIER_FILES["mins_maxes"],
             classes="table text-base mt-0 capitalize-cells"),
         mins_maxes_by_dataset=get_min_maxes_by_category(
             category="dataset",
             category_items=datasets_dict,
-            mins_maxes_csv=TIER_FILES["mins_maxes"],
+            mins_maxes_df=TIER_FILES["mins_maxes"],
             classes="table text-base mt-0 capitalize-cells"
             ),
         datasets=datasets_dict)

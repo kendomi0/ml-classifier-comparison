@@ -10,17 +10,17 @@ from ml_comparison.plotting import (
 TIERS = 4
 
 TIER_FILES = {
-    "tiers": "ml_comparison/cost_calculations/results_with_costs.csv",
-    "silhouettes": "ml_comparison/cost_calculations/silhouette_scores.csv",
+    "tiers": pd.read_csv("ml_comparison/cost_calculations/results_with_costs.csv"),
+    "silhouettes": pd.read_csv("ml_comparison/cost_calculations/silhouette_scores.csv"),
     "gaps": "ml_comparison/cost_calculations/gaps.json",
-    "mins_maxes": "ml_comparison/cost_calculations/tier_mins_maxes.csv"
+    "mins_maxes": pd.read_csv("ml_comparison/cost_calculations/tier_mins_maxes.csv")
 }
 
-def get_silhouettes_by_dataset(silhouettes_csv: str | Path, datasets: list | dict, classes: str) -> dict:
-    silhouette_df = pd.read_csv(silhouettes_csv)
+def get_silhouettes_by_dataset(silhouettes_df: pd.DataFrame, datasets: list | dict, classes: str) -> dict:
+    silhouettes_df = silhouettes_df.copy()
     silhouette_dict = {}
     for dataset in datasets:
-        silhouette_dict[dataset] = silhouette_df[silhouette_df["dataset"] == dataset].drop(columns="dataset").rename(columns={"silhouette": "Score"}).copy().to_html(
+        silhouette_dict[dataset] = silhouettes_df[silhouettes_df["dataset"] == dataset].drop(columns="dataset").rename(columns={"silhouette": "Score"}).copy().to_html(
             classes=classes,
             index=False)
     return silhouette_dict
@@ -73,8 +73,8 @@ def get_grouped_row(current: pd.DataFrame, classifier: str, evaluation_method: s
     return new_row
 
 
-def get_tiers_by_dataset(tiers_csv: str | Path, datasets: list | dict, normalization_methods: list | dict, classes: str) -> dict:
-    costs_df = pd.read_csv(tiers_csv)
+def get_tiers_by_dataset(costs_df: pd.DataFrame, datasets: list | dict, normalization_methods: list | dict, classes: str) -> dict:
+    costs_df = costs_df.copy()
     costs_dict = {}
     for dataset in datasets:
         costs_dict[dataset] = []
@@ -106,8 +106,8 @@ MIN_MAX_COLUMNS = {
 }
 
 
-def get_min_maxes_by_category(category: str, category_items: list | dict | int, mins_maxes_csv: str | Path, classes: str) -> dict:
-    mins_maxes_df = pd.read_csv(mins_maxes_csv)
+def get_min_maxes_by_category(category: str, category_items: list | dict | int, mins_maxes_df: pd.DataFrame, classes: str) -> dict:
+    mins_maxes_df = mins_maxes_df.copy()
     mins_maxes_by_category = {}
     items = range(1, category_items + 1) if isinstance(category_items, int) else category_items
     if isinstance(category_items, int):
@@ -123,8 +123,8 @@ def get_min_maxes_by_category(category: str, category_items: list | dict | int, 
     return mins_maxes_by_category
 
 
-def visualize_tiers(tiers_csv: str | Path, datasets: list | dict, tiers: int) -> None:
-    df = pd.read_csv(tiers_csv)
+def visualize_tiers(costs_df: pd.DataFrame, datasets: list | dict, tiers: int) -> None:
+    costs_df = costs_df.copy()
 
     light_palette = ["#32127A", "#783012", "#127830", "#DF00FF", "#FFDD00"]
     dark_palette = ["#99FFFF", "#CC99FF", "#FF9999", "#CCFF99", "#FF99FF"]
@@ -140,7 +140,7 @@ def visualize_tiers(tiers_csv: str | Path, datasets: list | dict, tiers: int) ->
                 style = "default"
                 palette = light_palette
             plt.style.use(style)
-            dataset_df = df[df["dataset"] == dataset]
+            dataset_df = costs_df[costs_df["dataset"] == dataset]
             seaborn.stripplot(
                 data=dataset_df,
                 x="median_time",
@@ -167,7 +167,7 @@ if __name__ == "__main__":
     from ml_comparison.data import datasets_dict
 
     visualize_tiers(
-        tiers_csv=TIER_FILES["tiers"],
+        costs_df=TIER_FILES["tiers"],
         datasets=datasets_dict,
         tiers=4
     )
